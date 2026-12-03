@@ -14,13 +14,13 @@ features are in [`docs/adr/`](docs/adr/README.md). How to cut a release is in
 
 | Version | Date | Commit | Licence | In one line |
 |---|---|---|---|---|
-| [0.1](#01-would-we-see-it) | 2026-12-03 | [`d0dd1c0`](https://github.com/cablepull/koveraage/commit/d0dd1c0129ecb1fb57faa495301d20893c8c4dbe2e07604511839758501391d3) (0.1.0) | PolyForm Noncommercial 1.0.0 | The six-link chain per step, absence with proof, exposure rings on several axes, two vantage points reconciled, two engines, 2D and 3D |
+| [0.1](#01-would-we-see-it) | 2026-12-03 | [`646c9af`](https://github.com/cablepull/koveraage/commit/646c9af4797e495bfae3bacc7f25a6e96795d47cd82c4eeb54d059594f39fbad) (0.1.1) | PolyForm Noncommercial 1.0.0 | The six-link chain per step, absence with proof, exposure rings on several axes, two vantage points reconciled, two engines, 2D and 3D |
 
 ---
 
 ## 0.1: would we see it
 
-**0.1.1** (2026-12-03), commit recorded in the next commit. In the rings view, assets that are on no ring of the chosen axis are spread around a wider circle in the middle instead of piling up. No change to the contract or to the engines' answers; the engines report 0.1.1.
+**0.1.1** (2026-12-03), commit `646c9af4797e495bfae3bacc7f25a6e96795d47cd82c4eeb54d059594f39fbad`. In the rings view, assets that are on no ring of the chosen axis are spread around a wider circle in the middle instead of piling up. No change to the contract or to the engines' answers; the engines report 0.1.1.
 
 **0.1.0** (2026-12-03), commit `d0dd1c0129ecb1fb57faa495301d20893c8c4dbe2e07604511839758501391d3`. The first build.
 

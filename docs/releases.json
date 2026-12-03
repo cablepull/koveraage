@@ -1,5 +1,21 @@
 [
   {
+    "version": "0.1.1",
+    "commit": "646c9af4797e495bfae3bacc7f25a6e96795d47cd82c4eeb54d059594f39fbad",
+    "date": "2026-12-03",
+    "license": "PolyForm Noncommercial 1.0.0",
+    "summary": "In the rings view, assets on no ring of the chosen axis are spread out instead of piling up in the middle.",
+    "library": "dist/koveraage.js",
+    "module_3d": "dist/koveraage-3d.js",
+    "single_file": "dist/koveraage.html",
+    "examples": [
+      "dashi-labs",
+      "miso-mutual",
+      "umami-assist",
+      "tamago-water"
+    ]
+  },
+  {
     "version": "0.1.0",
     "commit": "d0dd1c0129ecb1fb57faa495301d20893c8c4dbe2e07604511839758501391d3",
     "date": "2026-12-03",
