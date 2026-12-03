@@ -61,7 +61,9 @@ in its source. The SHA-256 of each source file is recorded in `examples/referenc
 - **Tempora shares no example ids.** Its repository was searched for the four company names and
   none appears. Pairing with Tempora is by the evidence-gap export and by convention only.
 - The deep-link form of Topoyaki's and Whoamami's pages (`#example=…&select=…`) was read from
-  their `build.mjs`. The pivot links in the examples were **not opened** against the live sites.
+  their `build.mjs`. After the sites were live, one pivot of each kind was opened in headless
+  Chrome: `srv:files` in Topoyaki's Miso Mutual and `g:anon-exports` in Whoamami's Dashi Labs.
+  Each page opened with that thing selected. The other pivots were not opened.
 
 ## The engines
 
@@ -74,6 +76,20 @@ in its source. The SHA-256 of each source file is recorded in `examples/referenc
 - Speed, measured once on the build machine, 50 analyses of the Miso Mutual example: JavaScript
   89 ms, WebAssembly 193 ms. At this size the WebAssembly engine is slower, because each call
   serialises the dataset across the boundary. No larger dataset was measured.
+
+## The live site
+
+Checked on 2026-12-03 after GitHub Pages was turned on for `main` `/docs`.
+
+- Every page and document under <https://cablepull.github.io/koveraage/> answered 200, and the
+  single-file app served there is byte-identical to `docs/app/index.html`.
+- `examples/cdn.html` was opened in headless Chrome for all five views of all four examples, the
+  2D rings form, and the JavaScript engine forced by deep link. It loaded `koveraage.js` and
+  `koveraage-3d.js` from jsDelivr at the 0.1.1 commit, ran on the WebAssembly engine, and logged
+  no errors. `?v=0.1.0` loaded the 0.1.0 commit.
+- `examples/modular.html` fetched the 3D module from beside the library on demand.
+- Files served by jsDelivr at both release commits were compared by SHA-256 with the repository
+  and matched.
 
 ## The name
 
