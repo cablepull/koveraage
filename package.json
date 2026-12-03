@@ -1,6 +1,6 @@
 {
   "name": "koveraage",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Would we see it? Exposure reconciled with telemetry and detection, per asset and per route.",
   "private": true,
   "license": "SEE LICENSE IN LICENSE",

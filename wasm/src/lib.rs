@@ -7,7 +7,7 @@ use json::{b, n, obj, s, strs, J};
 use std::cell::RefCell;
 use std::cmp::Ordering;
 
-const VERSION: &str = "0.1.0";
+const VERSION: &str = "0.1.1";
 const CONTRACT: &str = "1";
 const LINKS: [&str; 6] = ["exposed", "emitted", "collected", "retained", "detected", "validated"];
 const CLASSES: [&str; 9] = ["attackSurface", "controlPlane", "identityAndAccess", "runtimeSensor", "eventStore", "detectionCatalogue", "detectionTest", "derivedAnalyzer", "declaredRecord"];

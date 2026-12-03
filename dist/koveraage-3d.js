@@ -1,4 +1,4 @@
-/*! koveraage 0.1.0: 3D module | Copyright (c) 2026 Mehmet Yilmaz | PolyForm Noncommercial License 1.0.0 | https://github.com/cablepull/koveraage */
+/*! koveraage 0.1.1: 3D module | Copyright (c) 2026 Mehmet Yilmaz | PolyForm Noncommercial License 1.0.0 | https://github.com/cablepull/koveraage */
 /*! koveraage 3D form of the rings view. Copyright (c) 2026 Mehmet Yilmaz. PolyForm Noncommercial 1.0.0 */
 /* An optional module, loaded when a 3D view is first shown. One meaning: rings are exposure, height is how far the chain holds.
    A link that holds is a solid block. A link that is absent is a wire frame in its place, so a blind spot has a shape. */

@@ -3,7 +3,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync, copyFileSync, readdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
-const VERSION = '0.1.0';
+const VERSION = '0.1.1';
 const read = (p) => readFileSync(new URL(p, import.meta.url), 'utf8');
 const out = (p, t) => { mkdirSync(new URL(p.replace(/[^/]+$/, ''), import.meta.url), { recursive: true }); writeFileSync(new URL(p, import.meta.url), t); console.log(p, (Buffer.byteLength(t) / 1024).toFixed(0) + ' kB'); };
 const NOTE = 'Copyright (c) 2026 Mehmet Yilmaz | PolyForm Noncommercial License 1.0.0 | https://github.com/cablepull/koveraage';

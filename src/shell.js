@@ -5,7 +5,7 @@
   else root.Koveraage = factory(root.KoveraageEngineJS, root.KoveraageEngineWasm, root.KoveraageText);
 })(typeof self !== 'undefined' ? self : this, function (EngineJS, WasmLoader, Text) {
   'use strict';
-  var VERSION = '0.1.0';
+  var VERSION = '0.1.1';
   var C = { bg: '#12100e', panel: '#1b1815', line: '#37322b', ink: '#efe9df', dim: '#a39a8d', yes: '#57c7a0', no: '#ff6b5e', unknown: '#e2b04a', disputed: '#b48cff', blocked: '#5a534a', accent: '#a98bff', outside: '#6fb6ff', inside: '#f0a35e' };
   var LINKS = EngineJS.vocabulary.links;
   var CSS = '.kv{position:relative;display:flex;flex-direction:column;height:100%;background:' + C.bg + ';color:' + C.ink + ';font:13px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden}'
@@ -35,7 +35,7 @@
   }
   function download(name, text, type) { var a = h('a', { href: URL.createObjectURL(new Blob([text], { type: type || 'text/plain' })), download: name }); document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
   function chip(state, title) { return h('span', { class: 'kv-c ' + state, title: title || Text.STATE[state] }); }
-  function chain(links) { return h('span', {}, links.map(function (l) { return chip(l.state, Text.LINK[l.link][0] + ': ' + Text.linkSentence(l)); })); }
+  function chain(links) { return h('span', { style: 'white-space:nowrap' }, links.map(function (l) { return chip(l.state, Text.LINK[l.link][0] + ': ' + Text.linkSentence(l)); })); }
   function short(t, n) { return t.length > n ? t.slice(0, n - 1) + '…' : t; }
 
   /* One rule for drawing a link, used by every canvas view: presence is solid, absence is drawn, never left blank. */
@@ -225,7 +225,7 @@
         list.forEach(function (a, j) { var t = best + j * 2 * Math.PI / list.length; nodes.push({ id: a.id, asset: a, x: r * Math.cos(t), z: r * Math.sin(t), states: statesOf(a), ghost: a.kind === 'unknownInside', label: a.name, sel: false }); });
       }
       groups.forEach(function (list, i) { place(list, levels[i].r - 0.33 / n); });
-      place(centre, centre.length > 1 ? 0.13 : 0);
+      place(centre, centre.length > 1 ? Math.max(0.13, ((levels.length ? levels[levels.length - 1].r : 0.6) - 0.66 / n) * 0.8) : 0);
       var segs = [], p = S.path ? byId(A.paths, S.path) : null, sel = S.sel ? resolve(S.sel) : null;
       nodes.forEach(function (nd) { nd.sel = !!(sel && sel.asset && sel.asset.id === nd.id); });
       if (p) p.steps.forEach(function (s, i) { if (i) { var a = byId(nodes, p.steps[i - 1].asset), b = byId(nodes, s.asset); if (a !== b) segs.push({ a: a, b: b, seen: s.depth >= 5, n: i + 1 }); } });

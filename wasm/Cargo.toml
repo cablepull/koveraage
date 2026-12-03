@@ -1,7 +1,7 @@
 # Koveraage engine, WebAssembly build. Copyright (c) 2026 Mehmet Yilmaz. PolyForm Noncommercial 1.0.0
 [package]
 name = "koveraage_engine"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 license = "LicenseRef-PolyForm-Noncommercial-1.0.0"
 authors = ["Mehmet Yilmaz"]

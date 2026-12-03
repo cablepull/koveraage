@@ -1,6 +1,6 @@
 # What was checked, and against what
 
-Written on 2026-12-03 for version 0.1.0. Each line says what was compared with what. Anything not
+Written on 2026-12-03 for versions 0.1.0 and 0.1.1. Each line says what was compared with what. Anything not
 on this page was not checked.
 
 ## Technique and data component names
