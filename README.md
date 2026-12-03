@@ -52,7 +52,7 @@ There is no npm package. Load the library from jsDelivr, pinned to a release com
 
 ```html
 <div id="app" style="height:100vh"></div>
-<script src="https://cdn.jsdelivr.net/gh/cablepull/koveraage@<full-commit-hash>/dist/koveraage.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/cablepull/koveraage@d0dd1c0129ecb1fb57faa495301d20893c8c4dbe2e07604511839758501391d3/dist/koveraage.js"></script>
 <script>
   Koveraage.start(document.getElementById('app'), { datasets: [{ title: 'Mine', data: myDataset }] });
 </script>

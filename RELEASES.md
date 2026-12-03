@@ -14,13 +14,13 @@ features are in [`docs/adr/`](docs/adr/README.md). How to cut a release is in
 
 | Version | Date | Commit | Licence | In one line |
 |---|---|---|---|---|
-| [0.1](#01-would-we-see-it) | 2026-12-03 | recorded in the next commit | PolyForm Noncommercial 1.0.0 | The six-link chain per step, absence with proof, exposure rings on several axes, two vantage points reconciled, two engines, 2D and 3D |
+| [0.1](#01-would-we-see-it) | 2026-12-03 | [`d0dd1c0`](https://github.com/cablepull/koveraage/commit/d0dd1c0129ecb1fb57faa495301d20893c8c4dbe2e07604511839758501391d3) (0.1.0) | PolyForm Noncommercial 1.0.0 | The six-link chain per step, absence with proof, exposure rings on several axes, two vantage points reconciled, two engines, 2D and 3D |
 
 ---
 
 ## 0.1: would we see it
 
-**0.1.0** (2026-12-03), commit recorded in the next commit. The first build.
+**0.1.0** (2026-12-03), commit `d0dd1c0129ecb1fb57faa495301d20893c8c4dbe2e07604511839758501391d3`. The first build.
 
 **Contract and validation**
 - Input contract `koveraage: "1"`: feeds, rings, boundaries, assets, routes, components,

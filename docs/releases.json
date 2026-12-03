@@ -1,1 +1,18 @@
-[]
+[
+  {
+    "version": "0.1.0",
+    "commit": "d0dd1c0129ecb1fb57faa495301d20893c8c4dbe2e07604511839758501391d3",
+    "date": "2026-12-03",
+    "license": "PolyForm Noncommercial 1.0.0",
+    "summary": "The six-link chain per step, absence with proof, exposure rings on several axes, two vantage points reconciled, two engines, 2D and 3D.",
+    "library": "dist/koveraage.js",
+    "module_3d": "dist/koveraage-3d.js",
+    "single_file": "dist/koveraage.html",
+    "examples": [
+      "dashi-labs",
+      "miso-mutual",
+      "umami-assist",
+      "tamago-water"
+    ]
+  }
+]
