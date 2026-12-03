@@ -1,0 +1,889 @@
+{
+ "checkedAt": "2026-12-03",
+ "sources": [
+  {
+   "framework": "MITRE ATT&CK Enterprise",
+   "version": "20.1",
+   "file": "enterprise-attack-20.1.json",
+   "sha256": "539a843a7b53ed9749740b2123dddae3726b1a4831841c32aca740b011b910b5",
+   "liveTechniques": 706,
+   "liveDataComponents": 106,
+   "liveDataSources": 0
+  },
+  {
+   "framework": "MITRE ATT&CK for ICS",
+   "version": "20.1",
+   "file": "ics-attack-20.1.json",
+   "sha256": "3f6448369f9135ade84ff6437479441530d0b262f910dca991879a7146b524ff",
+   "liveTechniques": 104,
+   "liveDataComponents": 40,
+   "liveDataSources": 0
+  },
+  {
+   "framework": "MITRE ATLAS",
+   "version": "2026.11",
+   "file": "ATLAS-2026.11.yaml",
+   "sha256": "e35c866d6a8758643a81c0bb78b83516d96d60eb4f0a7044379ea9e4d500d3ce",
+   "liveTechniques": 235,
+   "liveDataComponents": 0,
+   "liveDataSources": 0
+  }
+ ],
+ "techniques": {
+  "T1003.001": {
+   "name": "LSASS Memory",
+   "framework": "MITRE ATT&CK Enterprise",
+   "tactics": [
+    "credential-access"
+   ],
+   "components": [
+    "DC0013",
+    "DC0032",
+    "DC0035",
+    "DC0039",
+    "DC0063"
+   ]
+  },
+  "T1003.006": {
+   "name": "DCSync",
+   "framework": "MITRE ATT&CK Enterprise",
+   "tactics": [
+    "credential-access"
+   ],
+   "components": [
+    "DC0068",
+    "DC0071",
+    "DC0085"
+   ]
+  },
+  "T1018": {
+   "name": "Remote System Discovery",
+   "framework": "MITRE ATT&CK Enterprise",
+   "tactics": [
+    "discovery"
+   ],
+   "components": [
+    "DC0032",
+    "DC0055",
+    "DC0064",
+    "DC0082"
+   ]
+  },
+  "T1021.001": {
+   "name": "Remote Desktop Protocol",
+   "framework": "MITRE ATT&CK Enterprise",
+   "tactics": [
+    "lateral-movement"
+   ],
+   "components": [
+    "DC0032",
+    "DC0067",
+    "DC0082",
+    "DC0088"
+   ]
+  },
+  "T1021.002": {
+   "name": "SMB/Windows Admin Shares",
+   "framework": "MITRE ATT&CK Enterprise",
+   "tactics": [
+    "lateral-movement"
+   ],
+   "components": [
+    "DC0032",
+    "DC0067",
+    "DC0082"
+   ]
+  },
+  "T1041": {
+   "name": "Exfiltration Over C2 Channel",
+   "framework": "MITRE ATT&CK Enterprise",
+   "tactics": [
+    "exfiltration"
+   ],
+   "components": [
+    "DC0032",
+    "DC0055",
+    "DC0078",
+    "DC0082",
+    "DC0085"
+   ]
+  },
+  "T1046": {
+   "name": "Network Service Discovery",
+   "framework": "MITRE ATT&CK Enterprise",
+   "tactics": [
+    "discovery"
+   ],
+   "components": [
+    "DC0032",
+    "DC0078",
+    "DC0082",
+    "DC0085"
+   ]
+  },
+  "T1047": {
+   "name": "Windows Management Instrumentation",
+   "framework": "MITRE ATT&CK Enterprise",
+   "tactics": [
+    "execution"
+   ],
+   "components": [
+    "DC0008",
+    "DC0032",
+    "DC0082"
+   ]
+  },
+  "T1053.005": {
+   "name": "Scheduled Task",
+   "framework": "MITRE ATT&CK Enterprise",
+   "tactics": [
+    "execution",
+    "persistence",
+    "privilege-escalation"
+   ],
+   "components": [
+    "DC0001",
+    "DC0012",
+    "DC0032",
+    "DC0039",
+    "DC0063"
+   ]
+  },
+  "T1059": {
+   "name": "Command and Scripting Interpreter",
+   "framework": "MITRE ATT&CK Enterprise",
+   "tactics": [
+    "execution"
+   ],
+   "components": [
+    "DC0002",
+    "DC0032",
+    "DC0064"
+   ]
+  },
+  "T1071.001": {
+   "name": "Web Protocols",
+   "framework": "MITRE ATT&CK Enterprise",
+   "tactics": [
+    "command-and-control"
+   ],
+   "components": [
+    "DC0032",
+    "DC0064",
+    "DC0078",
+    "DC0082",
+    "DC0085"
+   ]
+  },
+  "T1078.004": {
+   "name": "Cloud Accounts",
+   "framework": "MITRE ATT&CK Enterprise",
+   "tactics": [
+    "stealth",
+    "persistence",
+    "privilege-escalation",
+    "initial-access"
+   ],
+   "components": [
+    "DC0002",
+    "DC0067",
+    "DC0088"
+   ]
+  },
+  "T1087.002": {
+   "name": "Domain Account",
+   "framework": "MITRE ATT&CK Enterprise",
+   "tactics": [
+    "discovery"
+   ],
+   "components": [
+    "DC0032",
+    "DC0064",
+    "DC0085"
+   ]
+  },
+  "T1133": {
+   "name": "External Remote Services",
+   "framework": "MITRE ATT&CK Enterprise",
+   "tactics": [
+    "persistence",
+    "initial-access"
+   ],
+   "components": [
+    "DC0002",
+    "DC0038",
+    "DC0078",
+    "DC0082",
+    "DC0088"
+   ]
+  },
+  "T1190": {
+   "name": "Exploit Public-Facing Application",
+   "framework": "MITRE ATT&CK Enterprise",
+   "tactics": [
+    "initial-access"
+   ],
+   "components": [
+    "DC0016",
+    "DC0032",
+    "DC0038",
+    "DC0078",
+    "DC0082",
+    "DC0085"
+   ]
+  },
+  "T1204.002": {
+   "name": "Malicious File",
+   "framework": "MITRE ATT&CK Enterprise",
+   "tactics": [
+    "execution"
+   ],
+   "components": [
+    "DC0032",
+    "DC0039",
+    "DC0059"
+   ]
+  },
+  "T1486": {
+   "name": "Data Encrypted for Impact",
+   "framework": "MITRE ATT&CK Enterprise",
+   "tactics": [
+    "impact"
+   ],
+   "components": [
+    "DC0023",
+    "DC0032",
+    "DC0039",
+    "DC0061",
+    "DC0064"
+   ]
+  },
+  "T1490": {
+   "name": "Inhibit System Recovery",
+   "framework": "MITRE ATT&CK Enterprise",
+   "tactics": [
+    "impact"
+   ],
+   "components": [
+    "DC0022",
+    "DC0032",
+    "DC0040",
+    "DC0041",
+    "DC0049",
+    "DC0063",
+    "DC0064"
+   ]
+  },
+  "T1528": {
+   "name": "Steal Application Access Token",
+   "framework": "MITRE ATT&CK Enterprise",
+   "tactics": [
+    "credential-access"
+   ],
+   "components": [
+    "DC0002",
+    "DC0025",
+    "DC0038",
+    "DC0055",
+    "DC0069",
+    "DC0083"
+   ]
+  },
+  "T1530": {
+   "name": "Data from Cloud Storage",
+   "framework": "MITRE ATT&CK Enterprise",
+   "tactics": [
+    "collection"
+   ],
+   "components": [
+    "DC0002",
+    "DC0013",
+    "DC0025",
+    "DC0085"
+   ]
+  },
+  "T1537": {
+   "name": "Transfer Data to Cloud Account",
+   "framework": "MITRE ATT&CK Enterprise",
+   "tactics": [
+    "exfiltration"
+   ],
+   "components": [
+    "DC0023",
+    "DC0027",
+    "DC0038",
+    "DC0057",
+    "DC0058",
+    "DC0062",
+    "DC0085"
+   ]
+  },
+  "T1548.005": {
+   "name": "Temporary Elevated Cloud Access",
+   "framework": "MITRE ATT&CK Enterprise",
+   "tactics": [
+    "privilege-escalation"
+   ],
+   "components": [
+    "DC0002",
+    "DC0013",
+    "DC0038"
+   ]
+  },
+  "T1552.001": {
+   "name": "Credentials In Files",
+   "framework": "MITRE ATT&CK Enterprise",
+   "tactics": [
+    "credential-access"
+   ],
+   "components": [
+    "DC0032",
+    "DC0039",
+    "DC0055",
+    "DC0064",
+    "DC0067",
+    "DC0082"
+   ]
+  },
+  "T1552.007": {
+   "name": "Container API",
+   "framework": "MITRE ATT&CK Enterprise",
+   "tactics": [
+    "credential-access"
+   ],
+   "components": [
+    "DC0002",
+    "DC0032",
+    "DC0038",
+    "DC0064"
+   ]
+  },
+  "T1558.003": {
+   "name": "Kerberoasting",
+   "framework": "MITRE ATT&CK Enterprise",
+   "tactics": [
+    "credential-access"
+   ],
+   "components": [
+    "DC0035",
+    "DC0067",
+    "DC0084",
+    "DC0088"
+   ]
+  },
+  "T1566.001": {
+   "name": "Spearphishing Attachment",
+   "framework": "MITRE ATT&CK Enterprise",
+   "tactics": [
+    "initial-access"
+   ],
+   "components": [
+    "DC0032",
+    "DC0038",
+    "DC0039",
+    "DC0078",
+    "DC0082"
+   ]
+  },
+  "T1580": {
+   "name": "Cloud Infrastructure Discovery",
+   "framework": "MITRE ATT&CK Enterprise",
+   "tactics": [
+    "discovery"
+   ],
+   "components": [
+    "DC0017",
+    "DC0075",
+    "DC0086"
+   ]
+  },
+  "T1610": {
+   "name": "Deploy Container",
+   "framework": "MITRE ATT&CK Enterprise",
+   "tactics": [
+    "execution"
+   ],
+   "components": [
+    "DC0032",
+    "DC0038",
+    "DC0077",
+    "DC0085"
+   ]
+  },
+  "T1611": {
+   "name": "Escape to Host",
+   "framework": "MITRE ATT&CK Enterprise",
+   "tactics": [
+    "privilege-escalation"
+   ],
+   "components": [
+    "DC0021",
+    "DC0031",
+    "DC0032",
+    "DC0039",
+    "DC0072",
+    "DC0092"
+   ]
+  },
+  "T1613": {
+   "name": "Container and Resource Discovery",
+   "framework": "MITRE ATT&CK Enterprise",
+   "tactics": [
+    "discovery"
+   ],
+   "components": [
+    "DC0037",
+    "DC0091"
+   ]
+  },
+  "T1619": {
+   "name": "Cloud Storage Object Discovery",
+   "framework": "MITRE ATT&CK Enterprise",
+   "tactics": [
+    "discovery"
+   ],
+   "components": [
+    "DC0017",
+    "DC0025"
+   ]
+  },
+  "T0816": {
+   "name": "Device Restart/Shutdown",
+   "framework": "MITRE ATT&CK for ICS",
+   "tactics": [
+    "inhibit-response-function"
+   ],
+   "components": [
+    "DC0032",
+    "DC0038",
+    "DC0078",
+    "DC0085",
+    "DC0108"
+   ]
+  },
+  "T0822": {
+   "name": "External Remote Services",
+   "framework": "MITRE ATT&CK for ICS",
+   "tactics": [
+    "initial-access"
+   ],
+   "components": [
+    "DC0038",
+    "DC0067",
+    "DC0078",
+    "DC0088"
+   ]
+  },
+  "T0831": {
+   "name": "Manipulation of Control",
+   "framework": "MITRE ATT&CK for ICS",
+   "tactics": [
+    "impact"
+   ],
+   "components": []
+  },
+  "T0836": {
+   "name": "Modify Parameter",
+   "framework": "MITRE ATT&CK for ICS",
+   "tactics": [
+    "impair-process-control"
+   ],
+   "components": [
+    "DC0038",
+    "DC0085",
+    "DC0107"
+   ]
+  },
+  "T0843": {
+   "name": "Program Download",
+   "framework": "MITRE ATT&CK for ICS",
+   "tactics": [
+    "lateral-movement"
+   ],
+   "components": [
+    "DC0038",
+    "DC0085",
+    "DC0108",
+    "DC0110"
+   ]
+  },
+  "T0846": {
+   "name": "Remote System Discovery",
+   "framework": "MITRE ATT&CK for ICS",
+   "tactics": [
+    "discovery"
+   ],
+   "components": [
+    "DC0032",
+    "DC0078",
+    "DC0085"
+   ]
+  },
+  "T0859": {
+   "name": "Valid Accounts",
+   "framework": "MITRE ATT&CK for ICS",
+   "tactics": [
+    "persistence",
+    "lateral-movement"
+   ],
+   "components": [
+    "DC0002",
+    "DC0038",
+    "DC0067",
+    "DC0082",
+    "DC0085",
+    "DC0088"
+   ]
+  },
+  "T0866": {
+   "name": "Exploitation of Remote Services",
+   "framework": "MITRE ATT&CK for ICS",
+   "tactics": [
+    "initial-access",
+    "lateral-movement"
+   ],
+   "components": [
+    "DC0032",
+    "DC0035",
+    "DC0085"
+   ]
+  },
+  "T0869": {
+   "name": "Standard Application Layer Protocol",
+   "framework": "MITRE ATT&CK for ICS",
+   "tactics": [
+    "command-and-control"
+   ],
+   "components": [
+    "DC0078",
+    "DC0082",
+    "DC0085"
+   ]
+  },
+  "T0878": {
+   "name": "Alarm Suppression",
+   "framework": "MITRE ATT&CK for ICS",
+   "tactics": [
+    "inhibit-response-function"
+   ],
+   "components": [
+    "DC0038",
+    "DC0039",
+    "DC0061",
+    "DC0078",
+    "DC0085",
+    "DC0107",
+    "DC0108",
+    "DC0109"
+   ]
+  },
+  "T0886": {
+   "name": "Remote Services",
+   "framework": "MITRE ATT&CK for ICS",
+   "tactics": [
+    "initial-access",
+    "lateral-movement"
+   ],
+   "components": [
+    "DC0032",
+    "DC0064",
+    "DC0067",
+    "DC0078",
+    "DC0082"
+   ]
+  },
+  "T0888": {
+   "name": "Remote System Information Discovery",
+   "framework": "MITRE ATT&CK for ICS",
+   "tactics": [
+    "discovery"
+   ],
+   "components": [
+    "DC0032",
+    "DC0078",
+    "DC0085"
+   ]
+  },
+  "AML.T0010": {
+   "name": "Supply Chain Compromise",
+   "framework": "MITRE ATLAS",
+   "tactics": [
+    "initial-access"
+   ],
+   "components": []
+  },
+  "AML.T0051": {
+   "name": "LLM Prompt Injection",
+   "framework": "MITRE ATLAS",
+   "tactics": [
+    "execution"
+   ],
+   "components": []
+  },
+  "AML.T0053": {
+   "name": "AI Agent Tool Invocation",
+   "framework": "MITRE ATLAS",
+   "tactics": [
+    "execution",
+    "privilege-escalation",
+    "lateral-movement"
+   ],
+   "components": []
+  },
+  "AML.T0055": {
+   "name": "Unsecured Credentials",
+   "framework": "MITRE ATLAS",
+   "tactics": [
+    "credential-access"
+   ],
+   "components": []
+  },
+  "AML.T0066": {
+   "name": "Retrieval Content Crafting",
+   "framework": "MITRE ATLAS",
+   "tactics": [
+    "ai-attack-adaptation"
+   ],
+   "components": []
+  },
+  "AML.T0069.002": {
+   "name": "System Prompt",
+   "framework": "MITRE ATLAS",
+   "tactics": [
+    "discovery"
+   ],
+   "components": []
+  },
+  "AML.T0070": {
+   "name": "RAG Poisoning",
+   "framework": "MITRE ATLAS",
+   "tactics": [
+    "persistence"
+   ],
+   "components": []
+  },
+  "AML.T0080": {
+   "name": "AI Agent Context Poisoning",
+   "framework": "MITRE ATLAS",
+   "tactics": [
+    "persistence"
+   ],
+   "components": []
+  },
+  "AML.T0085.002": {
+   "name": "Conversation Context and Memory",
+   "framework": "MITRE ATLAS",
+   "tactics": [
+    "collection"
+   ],
+   "components": []
+  },
+  "AML.T0086": {
+   "name": "Exfiltration via AI Agent Tool Invocation",
+   "framework": "MITRE ATLAS",
+   "tactics": [
+    "exfiltration"
+   ],
+   "components": []
+  }
+ },
+ "components": {
+  "DC0001": {
+   "name": "Scheduled Job Creation",
+   "framework": "MITRE ATT&CK Enterprise"
+  },
+  "DC0002": {
+   "name": "User Account Authentication",
+   "framework": "MITRE ATT&CK for ICS"
+  },
+  "DC0008": {
+   "name": "WMI Creation",
+   "framework": "MITRE ATT&CK Enterprise"
+  },
+  "DC0012": {
+   "name": "Scheduled Job Modification",
+   "framework": "MITRE ATT&CK Enterprise"
+  },
+  "DC0013": {
+   "name": "User Account Metadata",
+   "framework": "MITRE ATT&CK Enterprise"
+  },
+  "DC0016": {
+   "name": "Module Load",
+   "framework": "MITRE ATT&CK Enterprise"
+  },
+  "DC0017": {
+   "name": "Cloud Storage Enumeration",
+   "framework": "MITRE ATT&CK Enterprise"
+  },
+  "DC0021": {
+   "name": "OS API Execution",
+   "framework": "MITRE ATT&CK Enterprise"
+  },
+  "DC0022": {
+   "name": "Cloud Storage Deletion",
+   "framework": "MITRE ATT&CK Enterprise"
+  },
+  "DC0023": {
+   "name": "Cloud Storage Modification",
+   "framework": "MITRE ATT&CK Enterprise"
+  },
+  "DC0025": {
+   "name": "Cloud Storage Access",
+   "framework": "MITRE ATT&CK Enterprise"
+  },
+  "DC0027": {
+   "name": "Cloud Storage Metadata",
+   "framework": "MITRE ATT&CK Enterprise"
+  },
+  "DC0031": {
+   "name": "Kernel Module Load",
+   "framework": "MITRE ATT&CK Enterprise"
+  },
+  "DC0032": {
+   "name": "Process Creation",
+   "framework": "MITRE ATT&CK for ICS"
+  },
+  "DC0035": {
+   "name": "Process Access",
+   "framework": "MITRE ATT&CK for ICS"
+  },
+  "DC0037": {
+   "name": "Pod Enumeration",
+   "framework": "MITRE ATT&CK Enterprise"
+  },
+  "DC0038": {
+   "name": "Application Log Content",
+   "framework": "MITRE ATT&CK for ICS"
+  },
+  "DC0039": {
+   "name": "File Creation",
+   "framework": "MITRE ATT&CK for ICS"
+  },
+  "DC0040": {
+   "name": "File Deletion",
+   "framework": "MITRE ATT&CK Enterprise"
+  },
+  "DC0041": {
+   "name": "Service Metadata",
+   "framework": "MITRE ATT&CK Enterprise"
+  },
+  "DC0049": {
+   "name": "Snapshot Deletion",
+   "framework": "MITRE ATT&CK Enterprise"
+  },
+  "DC0055": {
+   "name": "File Access",
+   "framework": "MITRE ATT&CK Enterprise"
+  },
+  "DC0057": {
+   "name": "Snapshot Creation",
+   "framework": "MITRE ATT&CK Enterprise"
+  },
+  "DC0058": {
+   "name": "Snapshot Modification",
+   "framework": "MITRE ATT&CK Enterprise"
+  },
+  "DC0059": {
+   "name": "File Metadata",
+   "framework": "MITRE ATT&CK Enterprise"
+  },
+  "DC0061": {
+   "name": "File Modification",
+   "framework": "MITRE ATT&CK for ICS"
+  },
+  "DC0062": {
+   "name": "Snapshot Metadata",
+   "framework": "MITRE ATT&CK Enterprise"
+  },
+  "DC0063": {
+   "name": "Windows Registry Key Modification",
+   "framework": "MITRE ATT&CK Enterprise"
+  },
+  "DC0064": {
+   "name": "Command Execution",
+   "framework": "MITRE ATT&CK for ICS"
+  },
+  "DC0067": {
+   "name": "Logon Session Creation",
+   "framework": "MITRE ATT&CK for ICS"
+  },
+  "DC0068": {
+   "name": "Active Directory Object Deletion",
+   "framework": "MITRE ATT&CK Enterprise"
+  },
+  "DC0069": {
+   "name": "Cloud Service Modification",
+   "framework": "MITRE ATT&CK Enterprise"
+  },
+  "DC0071": {
+   "name": "Active Directory Object Access",
+   "framework": "MITRE ATT&CK Enterprise"
+  },
+  "DC0072": {
+   "name": "Container Creation",
+   "framework": "MITRE ATT&CK Enterprise"
+  },
+  "DC0075": {
+   "name": "Instance Enumeration",
+   "framework": "MITRE ATT&CK Enterprise"
+  },
+  "DC0077": {
+   "name": "Container Start",
+   "framework": "MITRE ATT&CK Enterprise"
+  },
+  "DC0078": {
+   "name": "Network Traffic Flow",
+   "framework": "MITRE ATT&CK for ICS"
+  },
+  "DC0082": {
+   "name": "Network Connection Creation",
+   "framework": "MITRE ATT&CK for ICS"
+  },
+  "DC0083": {
+   "name": "Cloud Service Enumeration",
+   "framework": "MITRE ATT&CK Enterprise"
+  },
+  "DC0084": {
+   "name": "Active Directory Credential Request",
+   "framework": "MITRE ATT&CK Enterprise"
+  },
+  "DC0085": {
+   "name": "Network Traffic Content",
+   "framework": "MITRE ATT&CK for ICS"
+  },
+  "DC0086": {
+   "name": "Instance Metadata",
+   "framework": "MITRE ATT&CK Enterprise"
+  },
+  "DC0088": {
+   "name": "Logon Session Metadata",
+   "framework": "MITRE ATT&CK for ICS"
+  },
+  "DC0091": {
+   "name": "Container Enumeration",
+   "framework": "MITRE ATT&CK Enterprise"
+  },
+  "DC0092": {
+   "name": "Volume Modification",
+   "framework": "MITRE ATT&CK Enterprise"
+  },
+  "DC0107": {
+   "name": "Process History/Live Data",
+   "framework": "MITRE ATT&CK for ICS"
+  },
+  "DC0108": {
+   "name": "Device Alarm",
+   "framework": "MITRE ATT&CK for ICS"
+  },
+  "DC0109": {
+   "name": "Process/Event Alarm",
+   "framework": "MITRE ATT&CK for ICS"
+  },
+  "DC0110": {
+   "name": "Asset Inventory",
+   "framework": "MITRE ATT&CK for ICS"
+  }
+ },
+ "notice": "© 2026 The MITRE Corporation. This work is reproduced and distributed with the permission of The MITRE Corporation."
+}

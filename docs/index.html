@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Koveraage: would we see it?</title>
+<meta name="description" content="Koveraage reconciles what an attacker can reach with what a defender can observe, per asset and per route, and draws where the two disagree.">
+<!-- Koveraage project page. Copyright (c) 2026 Mehmet Yilmaz. PolyForm Noncommercial License 1.0.0. https://github.com/cablepull/koveraage -->
+<link rel="icon" type="image/png" href="img/icon-32.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<style>
+:root{--bg:#12100e;--panel:#1b1815;--line:#37322b;--ink:#efe9df;--dim:#a39a8d;--yes:#57c7a0;--no:#ff6b5e;--unknown:#e2b04a;--disputed:#b48cff;--accent:#a98bff;--warm:#f0a35e}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:var(--accent)}main{max-width:1080px;margin:0 auto;padding:0 22px 80px}
+header{display:flex;gap:22px;align-items:center;padding:56px 0 26px;flex-wrap:wrap}
+header img{width:112px;height:112px;border-radius:24px}
+h1{font-size:46px;margin:0;letter-spacing:.3px;line-height:1.1}h1 b{color:var(--warm)}
+.tag{font-size:22px;color:var(--dim);margin:6px 0 0}
+h2{font-size:24px;margin:52px 0 10px}h3{font-size:17px;margin:0 0 4px}
+p{margin:10px 0}.dim{color:var(--dim)}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}
+.btn{display:inline-block;padding:9px 16px;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--ink);text-decoration:none}
+.btn.main{background:#2a2340;border-color:var(--accent)}
+.chain{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.chain span{padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel)}.chain i{color:var(--dim);font-style:normal;align-self:center}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:14px 0}
+.key div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--panel);font-size:14px}
+.c{display:inline-block;width:18px;height:18px;border-radius:3px;vertical-align:-4px;margin-right:6px}
+.c.yes{background:var(--yes)}.c.no{border:2px solid var(--no);background:linear-gradient(45deg,transparent 44%,var(--no) 44%,var(--no) 56%,transparent 56%),linear-gradient(-45deg,transparent 44%,var(--no) 44%,var(--no) 56%,transparent 56%)}
+.c.unknown{border:2px dashed var(--unknown);background:repeating-linear-gradient(45deg,transparent 0 3px,#e2b04a88 3px 5px)}.c.disputed{border:2px solid var(--disputed);background:linear-gradient(90deg,var(--disputed) 50%,transparent 50%)}.c.blocked{border:1px dotted #5a534a}
+ol.gaps{padding-left:22px}ol.gaps li{margin:4px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin:16px 0}
+.card{border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;display:block;border-bottom:1px solid var(--line)}.card div{padding:12px 14px}.card p{font-size:14px;color:var(--dim);margin:4px 0 8px}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}.shots figure{margin:0}.shots img{width:100%;border:1px solid var(--line);border-radius:10px;display:block}.shots figcaption{font-size:14px;color:var(--dim);margin-top:6px}
+pre{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;overflow:auto;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace}
+code{font:13px ui-monospace,Menlo,Consolas,monospace;color:#d8cfc2}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--dim);font-weight:500}
+.note{border-left:4px solid var(--unknown);background:var(--panel);padding:10px 14px;border-radius:0 10px 10px 0;margin:18px 0}
+footer{margin-top:60px;padding-top:18px;border-top:1px solid var(--line);color:var(--dim);font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <img src="img/icon-192.png" alt="A bowl of smiling fried chicken pieces on a purple tile">
+  <div>
+    <h1>Kover<b>aa</b>ge</h1>
+    <p class="tag">Would we see it?</p>
+  </div>
+</header>
+
+<p>Koveraage reconciles what an attacker can reach, seen from the outside in, with what a defender can observe, seen from the inside out, and shows where the two disagree. An exposed thing that sends no telemetry is the clearest gap.</p>
+<p class="dim">It is a front end. It does not scan and it does not collect logs. It reads one JSON dataset built from what those tools export. Zero runtime dependencies, two engines that give the same answers, and one page that runs from a file with no network.</p>
+<div class="cta">
+  <a class="btn main" href="examples/cdn.html">Open the live examples</a>
+  <a class="btn" href="app/">The single-file app</a>
+  <a class="btn" href="https://github.com/cablepull/koveraage">Source on GitHub</a>
+  <a class="btn" href="LLM-GUIDE.md">Guide for language models</a>
+</div>
+
+<h2>A step, and its chain</h2>
+<p>The unit is a step an attacker could take: a technique against an asset, or one edge of a route. For each step the answer is a chain, and the first broken link is the gap.</p>
+<div class="chain"><span>exposed</span><i>→</i><span>emitted</span><i>→</i><span>collected</span><i>→</i><span>retained</span><i>→</i><span>detected</span><i>→</i><span>validated</span></div>
+<p>The thing to draw is absence, so every state has its own mark and nothing absent is left blank.</p>
+<div class="key">
+  <div><span class="c yes"></span>Holds. A source says so.</div>
+  <div><span class="c no"></span>Absent, and a source shows it.</div>
+  <div><span class="c unknown"></span>No feed could tell us. A gap in the dataset, never shown as a finding.</div>
+  <div><span class="c disputed"></span>Sources disagree.</div>
+  <div><span class="c blocked"></span>Not reached: an earlier link broke.</div>
+</div>
+
+<h2>The gaps it makes obvious</h2>
+<ol class="gaps">
+  <li><b>Seen from outside and unknown inside.</b> No inventory record, no owner, no telemetry.</li>
+  <li><b>Seen from outside and sending no telemetry.</b></li>
+  <li><b>Telemetry arrives and no detection reads it.</b> A rule existing somewhere does not mean this asset sends the log that rule reads.</li>
+  <li><b>A detection exists and has never been shown to fire.</b> Declared, deployed, has fired, and shown to fire under test are kept apart.</li>
+  <li><b>Known inside and exposed, and the outside view missed it.</b></li>
+</ol>
+<p>Exposure is not only the internet. It is a set of rings on several axes: reachable from a vendor connection, from a compromised workstation, or along an access route all count. A gap is ranked by where its chain breaks and how exposed the asset is.</p>
+
+<h2>Live examples</h2>
+<p class="dim">Four simulated environments, the same four the rest of the family uses, with the same ids. These pages load the library from the CDN at the release commit.</p>
+<div class="grid">
+  <div class="card"><a href="examples/cdn.html#example=dashi-labs&view=rings"><img src="img/shot-dashi-labs.png" alt="Dashi Labs in the rings view"></a><div><h3>Dashi Labs: cloud-native SaaS</h3><p>The outside scan finds a preview environment nobody inside has a record of, and the invoice bucket has never logged a read.</p><a href="examples/cdn.html#example=dashi-labs&view=rings">Open</a></div></div>
+  <div class="card"><a href="examples/cdn.html#example=miso-mutual&view=rings&path=f:ransom"><img src="img/shot-miso-mutual.png" alt="Miso Mutual in the rings view with an attack path drawn"></a><div><h3>Miso Mutual: hybrid enterprise</h3><p>A rule for beaconing exists, and the workstation that would beacon does not send the traffic that rule reads.</p><a href="examples/cdn.html#example=miso-mutual&view=rings&path=f:ransom">Open</a></div></div>
+  <div class="card"><a href="examples/cdn.html#example=umami-assist&view=rings&axis=content"><img src="img/shot-umami-assist.png" alt="Umami Assist in the rings view"></a><div><h3>Umami Assist: AI agent platform</h3><p>Exposure here is content the agent reads and tools it can be steered into. An outside probe finds a tool the registry never listed.</p><a href="examples/cdn.html#example=umami-assist&view=rings&axis=content">Open</a></div></div>
+  <div class="card"><a href="examples/cdn.html#example=tamago-water&view=paths"><img src="img/shot-tamago-water.png" alt="Tamago Water in the paths view"></a><div><h3>Tamago Water: treatment plant</h3><p>A modem in a dosing cabinet answers from the mobile network, and no feed in the plant can say whether any detection has ever been tested.</p><a href="examples/cdn.html#example=tamago-water&view=paths">Open</a></div></div>
+</div>
+<div class="note">Every example environment is contrived. Any similarity to real companies is coincidental. Similarities to how real environments and intrusions behave are intended.</div>
+
+<h2>The views</h2>
+<div class="shots">
+  <figure><img src="img/view-rings-3d.png" alt="Rings view in 3D"><figcaption><b>Rings, 3D.</b> Rings are exposure, the outermost the most exposed. Height is how far the chain holds. A wire frame is a link that is absent.</figcaption></figure>
+  <figure><img src="img/view-rings-2d.png" alt="Rings view in 2D with a path"><figcaption><b>Rings, 2D.</b> The same six links as wedges, with an attack path laid over: dashed where no deployed detection reads the step.</figcaption></figure>
+  <figure><img src="img/view-chains.png" alt="Chains view"><figcaption><b>Chains.</b> One row per step, six links each, most serious first.</figcaption></figure>
+  <figure><img src="img/view-paths.png" alt="Paths view"><figcaption><b>Paths.</b> How many steps an attacker takes before anything deployed would read one.</figcaption></figure>
+  <figure><img src="img/view-detections.png" alt="Detections view"><figcaption><b>Detections.</b> Declared, deployed, fired, tested: four facts, four sets of sources.</figcaption></figure>
+  <figure><img src="img/view-sources.png" alt="Sources view"><figcaption><b>Sources.</b> Two vantage points, what each feed speaks for, where they disagree, and the exports.</figcaption></figure>
+</div>
+
+<h2>Use it</h2>
+<p>There is no npm package. Load the library from jsDelivr, pinned to a release commit from <a href="releases.json">releases.json</a>:</p>
+<pre>&lt;div id="app" style="height:100vh"&gt;&lt;/div&gt;
+&lt;script src="https://cdn.jsdelivr.net/gh/cablepull/koveraage@<span id="commit">&lt;full-commit-hash&gt;</span>/dist/koveraage.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+  Koveraage.start(document.getElementById('app'), { datasets: [{ title: 'Mine', data: myDataset }] });
+&lt;/script&gt;</pre>
+<p class="dim" id="release-line"></p>
+
+<h2>Documentation</h2>
+<table>
+  <tr><td><a href="INPUT-CONTRACT.md">Input contract</a> and <a href="dataset.schema.json">JSON schema</a></td><td>Every field of the dataset. The validator reports every problem at once, each with a path.</td></tr>
+  <tr><td><a href="ONTOLOGY.md">Ontology</a> and <a href="ontology.json">ontology.json</a></td><td>Every concept and vocabulary. The JSON is generated from the code.</td></tr>
+  <tr><td><a href="LLM-GUIDE.md">Guide for language models</a>, <a href="llms.txt">llms.txt</a></td><td>The shortest path to a correct dataset and a correct reading of the result.</td></tr>
+  <tr><td><a href="https://github.com/cablepull/koveraage/tree/main/skills">Skills</a></td><td>One for the library, one for using it with Topoyaki, Whoamami and Tempora.</td></tr>
+  <tr><td><a href="EXAMPLES.md">The examples, in numbers</a></td><td>Generated by the build.</td></tr>
+  <tr><td><a href="INTERACTIONS.md">Interactions</a></td><td>UML, in Mermaid.</td></tr>
+  <tr><td><a href="VERIFICATION.md">Verification</a></td><td>What was checked, against what, and what was not.</td></tr>
+  <tr><td><a href="RELEASING.md">Releasing and CDN use</a>, <a href="https://github.com/cablepull/koveraage/blob/main/RELEASES.md">Releases</a></td><td>A release is a commit.</td></tr>
+  <tr><td><a href="NEXT.md">Next</a></td><td>Notes for the next version. Nothing in it is decided.</td></tr>
+</table>
+
+<h2>The family</h2>
+<p>Security is hard. These libraries are meant to make it easier and faster.</p>
+<table>
+  <tr><td><a href="https://cablepull.github.io/tempora/">Tempora</a></td><td>Forensic timelines: what happened, in what order.</td></tr>
+  <tr><td><a href="https://cablepull.github.io/topoyaki/">Topoyaki</a></td><td>System mapping: what is there, and how it is bounded.</td></tr>
+  <tr><td><a href="https://cablepull.github.io/whoamami/">Whoamami</a></td><td>Access and identity: who can reach what.</td></tr>
+  <tr><td><b>Koveraage</b></td><td>Exposure against observation: would we see it?</td></tr>
+</table>
+<p class="dim">They pair by shared ids and links, not shared code. Each runs alone.</p>
+
+<footer>
+  <p>Copyright © 2026 Mehmet Yilmaz. <a href="https://github.com/cablepull/koveraage/blob/main/LICENSE">PolyForm Noncommercial License 1.0.0</a>. Technique and data component names in the examples belong to their publishers: © 2026 The MITRE Corporation. This work is reproduced and distributed with the permission of The MITRE Corporation. See <a href="https://github.com/cablepull/koveraage/blob/main/THIRD-PARTY-NOTICES.md">third-party notices</a>.</p>
+</footer>
+</main>
+<script>
+fetch('releases.json').then(function (r) { return r.json(); }).then(function (list) {
+  if (!list.length) return;
+  document.getElementById('commit').textContent = list[0].commit;
+  document.getElementById('release-line').textContent = 'Newest release: ' + list[0].version + ', ' + list[0].date + ', commit ' + list[0].commit + '.';
+}).catch(function () {});
+</script>
+</body>
+</html>

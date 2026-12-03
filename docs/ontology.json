@@ -1,0 +1,345 @@
+{
+ "koveraage": "0.1.0",
+ "engine": "0.1.0",
+ "contract": "1",
+ "vocabulary": {
+  "links": [
+   "exposed",
+   "emitted",
+   "collected",
+   "retained",
+   "detected",
+   "validated"
+  ],
+  "states": [
+   "yes",
+   "no",
+   "unknown",
+   "disputed",
+   "blocked"
+  ],
+  "feedClasses": [
+   "attackSurface",
+   "controlPlane",
+   "identityAndAccess",
+   "runtimeSensor",
+   "eventStore",
+   "detectionCatalogue",
+   "detectionTest",
+   "derivedAnalyzer",
+   "declaredRecord"
+  ],
+  "vantages": [
+   "outside",
+   "inside"
+  ],
+  "rungs": [
+   "declared",
+   "deployed",
+   "fired",
+   "tested"
+  ],
+  "assetAttributes": [
+   "exists",
+   "owner",
+   "exposure"
+  ],
+  "componentAttributes": [
+   "emits",
+   "collects",
+   "retains"
+  ],
+  "speaksFor": [
+   "exists",
+   "owner",
+   "exposure",
+   "emits",
+   "collects",
+   "retains",
+   "declared",
+   "deployed",
+   "fired",
+   "tested"
+  ],
+  "coreRings": [
+   {
+    "id": "internet",
+    "name": "Internet",
+    "axis": "network",
+    "rank": 0
+   },
+   {
+    "id": "partner",
+    "name": "Partner or vendor connection",
+    "axis": "network",
+    "rank": 1
+   },
+   {
+    "id": "foothold",
+    "name": "From a compromised workstation",
+    "axis": "network",
+    "rank": 2
+   },
+   {
+    "id": "internal",
+    "name": "Internal servers only",
+    "axis": "network",
+    "rank": 3
+   },
+   {
+    "id": "isolated",
+    "name": "Isolated segment",
+    "axis": "network",
+    "rank": 4
+   },
+   {
+    "id": "anonymous",
+    "name": "No identity needed",
+    "axis": "access",
+    "rank": 0
+   },
+   {
+    "id": "external",
+    "name": "An outside identity",
+    "axis": "access",
+    "rank": 1
+   },
+   {
+    "id": "workforce",
+    "name": "Any workforce identity",
+    "axis": "access",
+    "rank": 2
+   },
+   {
+    "id": "privileged",
+    "name": "A privileged identity",
+    "axis": "access",
+    "rank": 3
+   }
+  ],
+  "kinds": [
+   {
+    "kind": "unknownInside",
+    "weight": 10,
+    "finding": true
+   },
+   {
+    "kind": "silent",
+    "weight": 8,
+    "finding": true
+   },
+   {
+    "kind": "uncollected",
+    "weight": 7,
+    "finding": true
+   },
+   {
+    "kind": "unread",
+    "weight": 6,
+    "finding": true
+   },
+   {
+    "kind": "unretained",
+    "weight": 5,
+    "finding": true
+   },
+   {
+    "kind": "unproven",
+    "weight": 4,
+    "finding": true
+   },
+   {
+    "kind": "missedOutside",
+    "weight": 3,
+    "finding": true
+   },
+   {
+    "kind": "disputed",
+    "weight": 2,
+    "finding": true
+   },
+   {
+    "kind": "datasetGap",
+    "weight": 0,
+    "finding": false
+   },
+   {
+    "kind": "notExposed",
+    "weight": 0,
+    "finding": false
+   },
+   {
+    "kind": "covered",
+    "weight": 0,
+    "finding": false
+   }
+  ],
+  "ringWeights": [
+   5,
+   4,
+   3,
+   2,
+   1
+  ],
+  "reasons": [
+   "",
+   "noComponents",
+   "noRing",
+   "shortRetention",
+   "noRetention",
+   "readsMissing",
+   "outOfScope",
+   "noDetection",
+   "noCatalogue",
+   "notDeployed",
+   "deploymentUnknown",
+   "neverTested",
+   "testFailed",
+   "testStale",
+   "testUnknown"
+  ],
+  "proofs": [
+   "claim",
+   "silence",
+   "decision"
+  ]
+ },
+ "words": {
+  "links": {
+   "exposed": [
+    "Exposed",
+    "Can an attacker reach it?"
+   ],
+   "emitted": [
+    "Emitted",
+    "Does the asset produce telemetry that would show this?"
+   ],
+   "collected": [
+    "Collected",
+    "Does that telemetry arrive where detections run?"
+   ],
+   "retained": [
+    "Retained",
+    "Is it kept long enough to look back?"
+   ],
+   "detected": [
+    "Detected",
+    "Does a deployed detection read it?"
+   ],
+   "validated": [
+    "Validated",
+    "Has that detection been shown to fire under test?"
+   ]
+  },
+  "states": {
+   "yes": "Yes",
+   "no": "No, and a source shows it",
+   "unknown": "No feed could tell us",
+   "disputed": "Sources disagree",
+   "blocked": "Not reached: an earlier link is broken"
+  },
+  "kinds": {
+   "unknownInside": [
+    "Seen from outside, unknown inside",
+    "An outside view reaches this and no inside source has a record, an owner or telemetry for it."
+   ],
+   "silent": [
+    "Exposed and sending no telemetry",
+    "An attacker can reach this and nothing it produces would show the step."
+   ],
+   "uncollected": [
+    "Telemetry is produced and never arrives",
+    "The asset produces telemetry for this step and the place detections run does not receive it."
+   ],
+   "unread": [
+    "Telemetry arrives and no detection reads it",
+    "The telemetry is collected. No deployed detection for this technique reads what this asset sends."
+   ],
+   "unretained": [
+    "Telemetry is not kept long enough",
+    "The telemetry arrives and is kept for less time than the dataset asks for."
+   ],
+   "unproven": [
+    "A detection exists and has not been shown to fire",
+    "A deployed detection reads this. It has no passing test inside the validation window."
+   ],
+   "missedOutside": [
+    "Known inside and exposed; the outside view missed it",
+    "An inside source places this on a ring an outside feed speaks for, and that feed did not list it."
+   ],
+   "disputed": [
+    "Sources disagree",
+    "Two feeds give different answers about a link in this chain and nobody has decided between them."
+   ],
+   "datasetGap": [
+    "No feed could tell us",
+    "The chain stops at a link no feed in this dataset speaks for. This is a gap in the dataset, not a finding about the environment."
+   ],
+   "notExposed": [
+    "Not exposed",
+    "A feed that speaks for exposure here puts this on no ring."
+   ],
+   "covered": [
+    "Would be seen",
+    "Every link holds, through a detection that has passed a test."
+   ]
+  },
+  "reasons": {
+   "noComponents": "the reference names no data component for this technique, and the step names none",
+   "noRing": "no feed puts this asset on a ring",
+   "shortRetention": "it is kept for fewer days than the dataset asks for",
+   "noRetention": "a feed that speaks for retention lists none",
+   "readsMissing": "a detection for this technique is in scope, and this asset does not send what it reads",
+   "outOfScope": "a detection for this technique exists, and its scope leaves this asset out",
+   "noDetection": "the detection catalogue has nothing for this technique",
+   "noCatalogue": "no feed speaks for the detection catalogue",
+   "notDeployed": "the detection is declared and not deployed",
+   "deploymentUnknown": "no feed says whether the detection is deployed",
+   "neverTested": "a feed that speaks for tests lists none for it",
+   "testFailed": "its newest test failed",
+   "testStale": "its newest passing test is older than the validation window",
+   "testUnknown": "no feed speaks for detection tests"
+  },
+  "proofs": {
+   "claim": "a source says so",
+   "silence": "a source that would know lists nothing",
+   "decision": "a person decided between sources",
+   "": ""
+  },
+  "rungs": {
+   "declared": "Declared",
+   "deployed": "Deployed",
+   "fired": "Has fired",
+   "tested": "Shown to fire under test"
+  }
+ },
+ "reference": [
+  {
+   "framework": "MITRE ATT&CK Enterprise",
+   "version": "20.1",
+   "file": "enterprise-attack-20.1.json",
+   "sha256": "539a843a7b53ed9749740b2123dddae3726b1a4831841c32aca740b011b910b5",
+   "liveTechniques": 706,
+   "liveDataComponents": 106,
+   "liveDataSources": 0
+  },
+  {
+   "framework": "MITRE ATT&CK for ICS",
+   "version": "20.1",
+   "file": "ics-attack-20.1.json",
+   "sha256": "3f6448369f9135ade84ff6437479441530d0b262f910dca991879a7146b524ff",
+   "liveTechniques": 104,
+   "liveDataComponents": 40,
+   "liveDataSources": 0
+  },
+  {
+   "framework": "MITRE ATLAS",
+   "version": "2026.11",
+   "file": "ATLAS-2026.11.yaml",
+   "sha256": "e35c866d6a8758643a81c0bb78b83516d96d60eb4f0a7044379ea9e4d500d3ce",
+   "liveTechniques": 235,
+   "liveDataComponents": 0,
+   "liveDataSources": 0
+  }
+ ]
+}

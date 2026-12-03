@@ -1,0 +1,899 @@
+{
+ "koveraage": "1",
+ "meta": {
+  "id": "semantics",
+  "title": "Semantics é 🍗 \"quoted\" \\ back",
+  "asOf": "2026-12-01T12:00:00Z",
+  "retentionDays": 30,
+  "validationDays": 10,
+  "staleDays": 5
+ },
+ "rings": [
+  {
+   "id": "internet",
+   "name": "Renamed internet",
+   "axis": "network",
+   "rank": 0
+  },
+  {
+   "id": "moat",
+   "name": "Moat",
+   "axis": "physical",
+   "rank": 7
+  },
+  {
+   "id": "étage",
+   "axis": "physical",
+   "rank": 2
+  }
+ ],
+ "boundaries": [
+  {
+   "id": "b0"
+  },
+  {
+   "id": "b1",
+   "parent": "b0"
+  },
+  {
+   "id": "b2",
+   "parent": "b1"
+  },
+  {
+   "id": "loop-a",
+   "parent": "loop-b"
+  },
+  {
+   "id": "loop-b",
+   "parent": "loop-a"
+  }
+ ],
+ "feeds": [
+  {
+   "id": "out",
+   "name": "Outside",
+   "class": "attackSurface",
+   "vantage": "outside",
+   "speaksFor": [
+    {
+     "attribute": "exposure",
+     "rings": [
+      "internet"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "inv",
+   "class": "declaredRecord",
+   "vantage": "inside",
+   "speaksFor": [
+    {
+     "attribute": "exists",
+     "scope": {
+      "boundaries": [
+       "b0"
+      ]
+     }
+    },
+    {
+     "attribute": "owner",
+     "scope": {
+      "assets": [
+       "a-owned"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "sens",
+   "class": "runtimeSensor",
+   "vantage": "inside",
+   "speaksFor": [
+    {
+     "attribute": "emits",
+     "scope": {
+      "boundaries": [
+       "b1"
+      ]
+     },
+     "components": [
+      "c1",
+      "c2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sens2",
+   "class": "runtimeSensor",
+   "vantage": "inside"
+  },
+  {
+   "id": "siem",
+   "class": "eventStore",
+   "vantage": "inside",
+   "speaksFor": [
+    {
+     "attribute": "collects"
+    },
+    {
+     "attribute": "retains",
+     "components": [
+      "c1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rules",
+   "class": "detectionCatalogue",
+   "vantage": "inside",
+   "speaksFor": [
+    {
+     "attribute": "declared"
+    },
+    {
+     "attribute": "deployed"
+    }
+   ]
+  },
+  {
+   "id": "tests",
+   "class": "detectionTest",
+   "vantage": "inside",
+   "speaksFor": [
+    {
+     "attribute": "tested"
+    }
+   ]
+  },
+  {
+   "id": "old",
+   "class": "declaredRecord",
+   "vantage": "inside"
+  }
+ ],
+ "components": [
+  {
+   "id": "c1",
+   "name": "One"
+  },
+  {
+   "id": "c2"
+  },
+  {
+   "id": "c3",
+   "name": "Three",
+   "source": "dataset"
+  },
+  {
+   "id": "ü:x"
+  }
+ ],
+ "techniques": [
+  {
+   "id": "T1",
+   "name": "Technique one",
+   "components": [
+    "c1",
+    "c2"
+   ]
+  },
+  {
+   "id": "T2",
+   "components": []
+  },
+  {
+   "id": "T3",
+   "components": [
+    "c3"
+   ]
+  },
+  {
+   "id": "T4"
+  }
+ ],
+ "assets": [
+  {
+   "id": "a-full",
+   "name": "Full",
+   "type": "server",
+   "boundary": "b2",
+   "ref": "x:full"
+  },
+  {
+   "id": "a-owned",
+   "boundary": "b1"
+  },
+  {
+   "id": "a-none"
+  },
+  {
+   "id": "a-loop",
+   "boundary": "loop-a"
+  },
+  {
+   "id": "a-ghost",
+   "boundary": "b2"
+  },
+  {
+   "id": "a-dispute",
+   "boundary": "b2"
+  },
+  {
+   "id": "a-stale",
+   "boundary": "b1"
+  },
+  {
+   "id": "a-route"
+  },
+  {
+   "id": "é-asset",
+   "boundary": "b1"
+  }
+ ],
+ "routes": [
+  {
+   "id": "r1",
+   "from": "a-full",
+   "to": "a-route",
+   "ring": "privileged",
+   "ref": "edge:1"
+  },
+  {
+   "id": "r2",
+   "name": "Gone",
+   "from": "somewhere",
+   "to": "a-route",
+   "ring": "anonymous"
+  },
+  {
+   "id": "r3",
+   "from": "x",
+   "to": "a-full",
+   "ring": "moat"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s1",
+   "technique": "T1",
+   "asset": "a-full",
+   "note": "covered"
+  },
+  {
+   "id": "s2",
+   "technique": "T2",
+   "asset": "a-full"
+  },
+  {
+   "id": "s3",
+   "technique": "T3",
+   "asset": "a-full",
+   "from": [
+    "s1"
+   ]
+  },
+  {
+   "id": "s4",
+   "technique": "T1",
+   "asset": "a-owned",
+   "needs": [
+    "c2",
+    "c1",
+    "c2"
+   ]
+  },
+  {
+   "id": "s5",
+   "technique": "T1",
+   "asset": "a-none"
+  },
+  {
+   "id": "s6",
+   "technique": "T1",
+   "asset": "a-loop"
+  },
+  {
+   "id": "s7",
+   "technique": "T1",
+   "asset": "a-ghost"
+  },
+  {
+   "id": "s8",
+   "technique": "T1",
+   "asset": "a-dispute"
+  },
+  {
+   "id": "s9",
+   "technique": "T1",
+   "asset": "a-stale"
+  },
+  {
+   "id": "s10",
+   "technique": "T4",
+   "asset": "a-route",
+   "route": "r1"
+  },
+  {
+   "id": "s11",
+   "technique": "T1",
+   "asset": "a-route",
+   "route": "r2"
+  },
+  {
+   "id": "s12",
+   "technique": "T1",
+   "asset": "é-asset"
+  },
+  {
+   "id": "s13",
+   "technique": "T3",
+   "asset": "a-stale",
+   "needs": []
+  },
+  {
+   "id": "s14",
+   "technique": "T1",
+   "asset": "a-dispute",
+   "needs": [
+    "c2"
+   ]
+  }
+ ],
+ "paths": [
+  {
+   "id": "p1",
+   "name": "One",
+   "description": "d",
+   "ref": "flow:1",
+   "steps": [
+    "s1",
+    "s4",
+    "s7"
+   ]
+  },
+  {
+   "id": "p2",
+   "steps": []
+  },
+  {
+   "id": "p3",
+   "steps": [
+    "s7",
+    "s5",
+    "s1",
+    "s1"
+   ]
+  }
+ ],
+ "detections": [
+  {
+   "id": "d-ok",
+   "name": "OK",
+   "techniques": [
+    "T1"
+   ],
+   "reads": [
+    "c1"
+   ]
+  },
+  {
+   "id": "d-scope",
+   "techniques": [
+    "T1"
+   ],
+   "reads": [
+    "c1"
+   ],
+   "scope": {
+    "assets": [
+     "a-none"
+    ]
+   }
+  },
+  {
+   "id": "d-decl",
+   "techniques": [
+    "T3"
+   ],
+   "reads": [
+    "c3"
+   ]
+  },
+  {
+   "id": "d-fail",
+   "techniques": [
+    "T1"
+   ],
+   "reads": [
+    "c2"
+   ],
+   "scope": {
+    "boundaries": [
+     "b1"
+    ]
+   }
+  },
+  {
+   "id": "d-old",
+   "techniques": [
+    "T1"
+   ],
+   "reads": [
+    "c2"
+   ],
+   "scope": {
+    "all": true
+   }
+  }
+ ],
+ "claims": [
+  {
+   "subject": "a-full",
+   "attribute": "exists",
+   "value": true,
+   "feed": "inv",
+   "observedAt": "2026-11-30T12:00:00Z"
+  },
+  {
+   "subject": "a-full",
+   "attribute": "owner",
+   "value": "team a",
+   "feed": "inv",
+   "observedAt": "2026-11-30T12:00:00Z"
+  },
+  {
+   "subject": "a-full",
+   "attribute": "exposure",
+   "value": "internet",
+   "feed": "out",
+   "observedAt": "2026-11-30T12:00:00Z"
+  },
+  {
+   "subject": "a-full",
+   "attribute": "exposure",
+   "value": "internet",
+   "feed": "inv",
+   "observedAt": "2026-11-30T12:00:00Z"
+  },
+  {
+   "subject": "a-full",
+   "attribute": "exposure",
+   "value": "étage",
+   "feed": "inv",
+   "observedAt": "2026-11-30T12:00:00Z"
+  },
+  {
+   "subject": "a-full",
+   "attribute": "emits:c1",
+   "value": true,
+   "feed": "sens",
+   "observedAt": "2026-11-30T12:00:00Z",
+   "evidence": {
+    "ref": "sens://a-full",
+    "n": 1.5,
+    "nested": {
+     "k": [
+      1,
+      "two",
+      null,
+      true
+     ]
+    }
+   }
+  },
+  {
+   "subject": "a-full",
+   "attribute": "collects:c1",
+   "value": true,
+   "feed": "siem",
+   "observedAt": "2026-11-30T12:00:00Z"
+  },
+  {
+   "subject": "a-full",
+   "attribute": "retains:c1",
+   "value": 45,
+   "feed": "siem",
+   "observedAt": "2026-11-30T12:00:00Z"
+  },
+  {
+   "subject": "a-full",
+   "attribute": "emits:c3",
+   "value": true,
+   "feed": "sens2",
+   "observedAt": "2026-11-30T12:00:00Z"
+  },
+  {
+   "subject": "a-full",
+   "attribute": "collects:c3",
+   "value": true,
+   "feed": "siem",
+   "observedAt": "2026-11-30T12:00:00Z"
+  },
+  {
+   "subject": "a-full",
+   "attribute": "retains:c3",
+   "value": 10,
+   "feed": "siem",
+   "observedAt": "2026-11-30T12:00:00Z"
+  },
+  {
+   "subject": "a-owned",
+   "attribute": "exists",
+   "value": false,
+   "feed": "inv",
+   "observedAt": "2026-11-22T12:00:00Z"
+  },
+  {
+   "subject": "a-owned",
+   "attribute": "exists",
+   "value": true,
+   "feed": "inv",
+   "observedAt": "2026-11-29T12:00:00Z"
+  },
+  {
+   "subject": "a-owned",
+   "attribute": "exposure",
+   "value": "partner",
+   "feed": "inv",
+   "observedAt": "2026-11-30T12:00:00Z"
+  },
+  {
+   "subject": "a-owned",
+   "attribute": "emits:c1",
+   "value": true,
+   "feed": "sens",
+   "observedAt": "2026-11-30T12:00:00Z"
+  },
+  {
+   "subject": "a-owned",
+   "attribute": "emits:c2",
+   "value": true,
+   "feed": "sens",
+   "observedAt": "2026-11-30T12:00:00Z"
+  },
+  {
+   "subject": "a-owned",
+   "attribute": "collects:c1",
+   "value": false,
+   "feed": "siem",
+   "observedAt": "2026-11-30T12:00:00Z"
+  },
+  {
+   "subject": "a-owned",
+   "attribute": "collects:c2",
+   "value": true,
+   "feed": "siem",
+   "observedAt": "2026-11-30T12:00:00Z"
+  },
+  {
+   "subject": "a-owned",
+   "attribute": "retains:c2",
+   "value": 30,
+   "feed": "siem",
+   "observedAt": "2026-11-30T12:00:00Z"
+  },
+  {
+   "subject": "a-ghost",
+   "attribute": "exposure",
+   "value": "internet",
+   "feed": "out",
+   "observedAt": "2026-11-30T12:00:00Z"
+  },
+  {
+   "subject": "a-ghost",
+   "attribute": "exposure",
+   "value": "partner",
+   "feed": "out",
+   "observedAt": "2026-11-30T12:00:00Z"
+  },
+  {
+   "subject": "a-dispute",
+   "attribute": "exists",
+   "value": true,
+   "feed": "inv",
+   "observedAt": "2026-11-30T12:00:00Z"
+  },
+  {
+   "subject": "a-dispute",
+   "attribute": "exists",
+   "value": false,
+   "feed": "old",
+   "observedAt": "2026-11-30T12:00:00Z"
+  },
+  {
+   "subject": "a-dispute",
+   "attribute": "owner",
+   "value": "x",
+   "feed": "inv",
+   "observedAt": "2026-11-30T12:00:00Z"
+  },
+  {
+   "subject": "a-dispute",
+   "attribute": "owner",
+   "value": "y",
+   "feed": "old",
+   "observedAt": "2026-11-30T12:00:00Z"
+  },
+  {
+   "subject": "a-dispute",
+   "attribute": "exposure",
+   "value": "foothold",
+   "feed": "inv",
+   "observedAt": "2026-11-30T12:00:00Z"
+  },
+  {
+   "subject": "a-dispute",
+   "attribute": "emits:c1",
+   "value": true,
+   "feed": "sens",
+   "observedAt": "2026-11-30T12:00:00Z"
+  },
+  {
+   "subject": "a-dispute",
+   "attribute": "emits:c1",
+   "value": false,
+   "feed": "sens2",
+   "observedAt": "2026-11-30T12:00:00Z"
+  },
+  {
+   "subject": "a-dispute",
+   "attribute": "emits:c2",
+   "value": true,
+   "feed": "sens",
+   "observedAt": "2026-11-30T12:00:00Z"
+  },
+  {
+   "subject": "a-dispute",
+   "attribute": "collects:c2",
+   "value": true,
+   "feed": "siem",
+   "observedAt": "2026-11-30T12:00:00Z"
+  },
+  {
+   "subject": "a-dispute",
+   "attribute": "retains:c2",
+   "value": 40,
+   "feed": "siem",
+   "observedAt": "2026-11-30T12:00:00Z"
+  },
+  {
+   "subject": "a-dispute",
+   "attribute": "retains:c2",
+   "value": 5,
+   "feed": "old",
+   "observedAt": "2026-11-30T12:00:00Z"
+  },
+  {
+   "subject": "a-stale",
+   "attribute": "exists",
+   "value": true,
+   "feed": "inv",
+   "observedAt": "2026-10-22T12:00:00Z"
+  },
+  {
+   "subject": "a-stale",
+   "attribute": "exposure",
+   "value": "internal",
+   "feed": "inv",
+   "observedAt": "2026-10-22T12:00:00Z"
+  },
+  {
+   "subject": "a-stale",
+   "attribute": "emits:c1",
+   "value": true,
+   "feed": "sens",
+   "observedAt": "2026-10-22T12:00:00Z"
+  },
+  {
+   "subject": "a-stale",
+   "attribute": "collects:c1",
+   "value": true,
+   "feed": "siem",
+   "observedAt": "2026-10-22T12:00:00Z"
+  },
+  {
+   "subject": "a-stale",
+   "attribute": "retains:c1",
+   "value": 90,
+   "feed": "siem",
+   "observedAt": "2026-10-22T12:00:00Z"
+  },
+  {
+   "subject": "a-none",
+   "attribute": "exposure",
+   "value": "isolated",
+   "feed": "inv",
+   "observedAt": "2026-11-30T12:00:00Z"
+  },
+  {
+   "subject": "a-loop",
+   "attribute": "exposure",
+   "value": "moat",
+   "feed": "inv",
+   "observedAt": "2026-11-30T12:00:00Z"
+  },
+  {
+   "subject": "é-asset",
+   "attribute": "exposure",
+   "value": "internet",
+   "feed": "inv",
+   "observedAt": "2026-11-30T12:00:00Z"
+  },
+  {
+   "subject": "é-asset",
+   "attribute": "emits:c1",
+   "value": false,
+   "feed": "sens",
+   "observedAt": "2026-11-30T12:00:00Z"
+  },
+  {
+   "subject": "é-asset",
+   "attribute": "emits:c2",
+   "value": false,
+   "feed": "sens",
+   "observedAt": "2026-11-30T12:00:00Z"
+  },
+  {
+   "subject": "r2",
+   "attribute": "exists",
+   "value": false,
+   "feed": "inv",
+   "observedAt": "2026-11-30T12:00:00Z"
+  },
+  {
+   "subject": "r1",
+   "attribute": "exists",
+   "value": true,
+   "feed": "inv",
+   "observedAt": "2026-11-30T12:00:00Z"
+  },
+  {
+   "subject": "r3",
+   "attribute": "exists",
+   "value": true,
+   "feed": "inv",
+   "observedAt": "2026-11-30T12:00:00Z"
+  },
+  {
+   "subject": "r3",
+   "attribute": "exists",
+   "value": false,
+   "feed": "old",
+   "observedAt": "2026-11-30T12:00:00Z"
+  },
+  {
+   "subject": "d-ok",
+   "attribute": "declared",
+   "value": true,
+   "feed": "rules",
+   "observedAt": "2026-11-30T12:00:00Z"
+  },
+  {
+   "subject": "d-ok",
+   "attribute": "deployed",
+   "value": true,
+   "feed": "rules",
+   "observedAt": "2026-11-30T12:00:00Z"
+  },
+  {
+   "subject": "d-ok",
+   "attribute": "fired",
+   "value": true,
+   "feed": "rules",
+   "observedAt": "2026-11-30T12:00:00Z"
+  },
+  {
+   "subject": "d-ok",
+   "attribute": "tested",
+   "value": "fail",
+   "feed": "tests",
+   "observedAt": "2026-11-23T12:00:00Z"
+  },
+  {
+   "subject": "d-ok",
+   "attribute": "tested",
+   "value": "pass",
+   "feed": "tests",
+   "observedAt": "2026-11-28T12:00:00Z"
+  },
+  {
+   "subject": "d-ok",
+   "attribute": "tested",
+   "value": "pass",
+   "feed": "old",
+   "observedAt": "2026-11-28T12:00:00Z"
+  },
+  {
+   "subject": "d-scope",
+   "attribute": "deployed",
+   "value": true,
+   "feed": "rules",
+   "observedAt": "2026-11-30T12:00:00Z"
+  },
+  {
+   "subject": "d-decl",
+   "attribute": "declared",
+   "value": true,
+   "feed": "rules",
+   "observedAt": "2026-11-30T12:00:00Z"
+  },
+  {
+   "subject": "d-fail",
+   "attribute": "deployed",
+   "value": true,
+   "feed": "rules",
+   "observedAt": "2026-11-30T12:00:00Z"
+  },
+  {
+   "subject": "d-fail",
+   "attribute": "deployed",
+   "value": false,
+   "feed": "old",
+   "observedAt": "2026-11-30T12:00:00Z"
+  },
+  {
+   "subject": "d-fail",
+   "attribute": "tested",
+   "value": "fail",
+   "feed": "tests",
+   "observedAt": "2026-11-30T12:00:00Z"
+  },
+  {
+   "subject": "d-old",
+   "attribute": "deployed",
+   "value": true,
+   "feed": "rules",
+   "observedAt": "2026-11-30T12:00:00Z"
+  },
+  {
+   "subject": "d-old",
+   "attribute": "tested",
+   "value": "pass",
+   "feed": "tests",
+   "observedAt": "2026-11-20T12:00:00Z"
+  },
+  {
+   "subject": "d-old",
+   "attribute": "fired",
+   "value": true,
+   "feed": "old",
+   "observedAt": "2026-11-30T12:00:00Z"
+  }
+ ],
+ "adjudications": [
+  {
+   "subject": "a-dispute",
+   "attribute": "owner",
+   "value": "z",
+   "author": "Reviewer",
+   "decidedAt": "2026-11-30T12:00:00Z",
+   "note": "decided"
+  },
+  {
+   "subject": "d-fail",
+   "attribute": "deployed",
+   "value": false,
+   "author": "R",
+   "decidedAt": "2026-11-28T12:00:00Z"
+  },
+  {
+   "subject": "d-fail",
+   "attribute": "deployed",
+   "value": true,
+   "author": "R",
+   "decidedAt": "2026-11-29T12:00:00Z",
+   "note": "later wins"
+  },
+  {
+   "subject": "r3",
+   "attribute": "exists",
+   "value": false,
+   "author": "R",
+   "decidedAt": "2026-11-30T12:00:00Z"
+  }
+ ]
+}

@@ -1,0 +1,281 @@
+{
+ "koveraage": 1,
+ "meta": {
+  "id": "",
+  "asOf": "2026-12-01 12:00",
+  "retentionDays": -3,
+  "validationDays": 1.5,
+  "staleDays": null
+ },
+ "rings": [
+  {
+   "id": "r1",
+   "axis": "",
+   "rank": -1
+  },
+  {
+   "id": "r1",
+   "axis": "a",
+   "rank": 0
+  },
+  5,
+  {
+   "id": 7
+  }
+ ],
+ "boundaries": [
+  {
+   "id": "b1",
+   "parent": "nope"
+  },
+  {
+   "id": "b2",
+   "parent": 5
+  }
+ ],
+ "feeds": [
+  {
+   "id": "f1",
+   "class": "scanner",
+   "vantage": "above",
+   "speaksFor": "all"
+  },
+  {
+   "id": "f2",
+   "class": "eventStore",
+   "vantage": "inside",
+   "speaksFor": [
+    5,
+    {
+     "attribute": "smells",
+     "scope": [],
+     "components": [
+      "cx"
+     ],
+     "rings": [
+      "nowhere"
+     ]
+    },
+    {
+     "attribute": "emits",
+     "scope": {}
+    },
+    {
+     "attribute": "emits",
+     "scope": {
+      "all": false,
+      "boundaries": [
+       "bx"
+      ],
+      "assets": "a1"
+     }
+    }
+   ]
+  },
+  {
+   "id": "f1",
+   "class": "eventStore",
+   "vantage": "inside"
+  }
+ ],
+ "components": {},
+ "techniques": [
+  {
+   "id": "T1",
+   "components": [
+    "c9"
+   ]
+  },
+  {
+   "id": "T2",
+   "components": 5
+  }
+ ],
+ "assets": [
+  {
+   "id": "a1",
+   "boundary": "nope"
+  },
+  {
+   "id": "a2"
+  },
+  {
+   "id": "d1"
+  },
+  {
+   "id": "r:1"
+  },
+  {}
+ ],
+ "routes": [
+  {
+   "id": "r:1",
+   "from": "",
+   "to": "zz",
+   "ring": "moat"
+  },
+  {
+   "id": "d1",
+   "from": "x",
+   "to": "a1",
+   "ring": "internet"
+  }
+ ],
+ "steps": [
+  {
+   "id": "s1",
+   "technique": "T9",
+   "asset": "a9",
+   "route": "r9",
+   "needs": [
+    "c1"
+   ],
+   "from": [
+    "s0"
+   ]
+  },
+  {
+   "id": "s2",
+   "technique": "T1",
+   "asset": "a1",
+   "needs": "c1",
+   "from": 5
+  }
+ ],
+ "paths": [
+  {
+   "id": "p1"
+  },
+  {
+   "id": "p2",
+   "steps": [
+    "s1",
+    "zz"
+   ]
+  }
+ ],
+ "detections": [
+  {
+   "id": "d1",
+   "techniques": [
+    "T1",
+    "T7"
+   ],
+   "scope": {
+    "boundaries": [
+     "b1",
+     "b7"
+    ]
+   }
+  },
+  {
+   "id": "d2",
+   "techniques": [],
+   "reads": [],
+   "scope": 5
+  }
+ ],
+ "claims": [
+  5,
+  {
+   "subject": "zz",
+   "attribute": "exists",
+   "value": true,
+   "feed": "f9",
+   "observedAt": "x"
+  },
+  {
+   "subject": "a1",
+   "attribute": "exists",
+   "value": "yes",
+   "feed": "f2",
+   "observedAt": "2026-13-01T00:00:00Z"
+  },
+  {
+   "subject": "a1",
+   "attribute": "owner",
+   "value": "",
+   "feed": "f2",
+   "observedAt": "2026-12-01T00:00:00Z"
+  },
+  {
+   "subject": "a1",
+   "attribute": "exposure",
+   "value": "moat",
+   "feed": "f2",
+   "observedAt": "2026-12-01T00:00:00Z"
+  },
+  {
+   "subject": "a1",
+   "attribute": "emits:cx",
+   "value": true,
+   "feed": "f2",
+   "observedAt": "2026-12-01T00:00:00Z"
+  },
+  {
+   "subject": "a1",
+   "attribute": "colour",
+   "value": true,
+   "feed": "f2",
+   "observedAt": "2026-12-01T00:00:00Z"
+  },
+  {
+   "subject": "a1",
+   "attribute": 5,
+   "value": true,
+   "feed": "f2",
+   "observedAt": "2026-12-01T00:00:00Z"
+  },
+  {
+   "subject": "d2",
+   "attribute": "tested",
+   "value": true,
+   "feed": "f2",
+   "observedAt": "2026-12-01T00:00:00Z"
+  },
+  {
+   "subject": "d2",
+   "attribute": "deployed",
+   "value": "yes",
+   "feed": "f2",
+   "observedAt": "2026-12-01T00:00:00Z"
+  },
+  {
+   "subject": "d2",
+   "attribute": "exists",
+   "value": true,
+   "feed": "f2",
+   "observedAt": "2026-12-01T00:00:00Z"
+  },
+  {
+   "subject": "r:1",
+   "attribute": "owner",
+   "value": "x",
+   "feed": "f2",
+   "observedAt": "2026-12-01T00:00:00Z"
+  },
+  {
+   "subject": "r:1",
+   "attribute": "exists",
+   "value": 1,
+   "feed": "f2",
+   "observedAt": "2026-12-01T24:00:00Z"
+  }
+ ],
+ "adjudications": [
+  {
+   "subject": "a1",
+   "attribute": "exists",
+   "value": true,
+   "decidedAt": "2026-12-01T00:00:00Z"
+  },
+  "x",
+  {
+   "subject": "a2",
+   "attribute": "owner",
+   "value": 5,
+   "author": "A",
+   "decidedAt": 5
+  }
+ ]
+}

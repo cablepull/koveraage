@@ -1,0 +1,1398 @@
+{
+ "koveraage": "1",
+ "meta": {
+  "id": "umami-assist",
+  "title": "Umami Assist: AI agent platform",
+  "description": "A customer-support agent with tools. Exposure here is content the agent reads and tools it can be steered into, so the rings are not network rings. An outside probe finds a tool the registry never listed.",
+  "asOf": "2026-12-01T12:00:00Z",
+  "disclaimer": "This environment is contrived. Any similarity to real companies is coincidental. Similarities to how real environments and intrusions behave are intended.",
+  "retentionDays": 90,
+  "validationDays": 180,
+  "staleDays": 30,
+  "pivots": [
+   {
+    "family": "topoyaki",
+    "on": "asset",
+    "label": "Open in Topoyaki",
+    "template": "https://cablepull.github.io/topoyaki/app/#example=umami-assist&select={ref}"
+   },
+   {
+    "family": "whoamami",
+    "on": "route",
+    "label": "Open in Whoamami",
+    "template": "https://cablepull.github.io/whoamami/app/#example=umami-assist&select={ref}"
+   }
+  ]
+ },
+ "reference": {
+  "checkedAt": "2026-12-03",
+  "sources": [
+   {
+    "framework": "MITRE ATT&CK Enterprise",
+    "version": "20.1"
+   },
+   {
+    "framework": "MITRE ATT&CK for ICS",
+    "version": "20.1"
+   },
+   {
+    "framework": "MITRE ATLAS",
+    "version": "2026.11"
+   }
+  ],
+  "notice": "© 2026 The MITRE Corporation. This work is reproduced and distributed with the permission of The MITRE Corporation."
+ },
+ "rings": [
+  {
+   "id": "web-content",
+   "name": "Public web pages the agent reads",
+   "axis": "content",
+   "rank": 0
+  },
+  {
+   "id": "customer-mail",
+   "name": "Inbound customer mail",
+   "axis": "content",
+   "rank": 1
+  }
+ ],
+ "boundaries": [
+  {
+   "id": "untrusted",
+   "name": "Untrusted content"
+  },
+  {
+   "id": "provider",
+   "name": "Model provider"
+  },
+  {
+   "id": "platform",
+   "name": "Agent platform"
+  },
+  {
+   "id": "runtime",
+   "name": "Agent runtime",
+   "parent": "platform"
+  },
+  {
+   "id": "tools",
+   "name": "Tool servers",
+   "parent": "platform"
+  },
+  {
+   "id": "sandbox",
+   "name": "Code sandboxes",
+   "parent": "platform"
+  },
+  {
+   "id": "data",
+   "name": "Platform data",
+   "parent": "platform"
+  },
+  {
+   "id": "tenant",
+   "name": "Customer systems"
+  },
+  {
+   "id": "staff",
+   "name": "Staff identity"
+  }
+ ],
+ "feeds": [
+  {
+   "id": "agent-probe",
+   "name": "Outside-in agent probe",
+   "class": "attackSurface",
+   "vantage": "outside",
+   "speaksFor": [
+    {
+     "attribute": "exposure",
+     "scope": {
+      "boundaries": [
+       "tools",
+       "runtime"
+      ]
+     },
+     "rings": [
+      "anonymous"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "registry",
+   "name": "Tool registry",
+   "class": "declaredRecord",
+   "vantage": "inside",
+   "speaksFor": [
+    {
+     "attribute": "exists",
+     "scope": {
+      "all": true
+     }
+    },
+    {
+     "attribute": "owner",
+     "scope": {
+      "all": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "gateway",
+   "name": "Model gateway logging settings",
+   "class": "controlPlane",
+   "vantage": "inside",
+   "speaksFor": [
+    {
+     "attribute": "emits",
+     "scope": {
+      "boundaries": [
+       "platform"
+      ]
+     },
+     "components": [
+      "x:prompt-log"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "traces",
+   "name": "Tracing configuration",
+   "class": "runtimeSensor",
+   "vantage": "inside",
+   "speaksFor": [
+    {
+     "attribute": "emits",
+     "scope": {
+      "boundaries": [
+       "runtime",
+       "tools"
+      ]
+     },
+     "components": [
+      "x:tool-trace",
+      "x:retrieval-log",
+      "x:memory-write"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cloud-api",
+   "name": "Cloud control plane",
+   "class": "controlPlane",
+   "vantage": "inside",
+   "speaksFor": [
+    {
+     "attribute": "emits",
+     "scope": {
+      "boundaries": [
+       "data"
+      ]
+     },
+     "components": [
+      "x:index-write",
+      "x:secret-access"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "obs",
+   "name": "Observability platform sources",
+   "class": "eventStore",
+   "vantage": "inside",
+   "speaksFor": [
+    {
+     "attribute": "collects",
+     "scope": {
+      "all": true
+     }
+    },
+    {
+     "attribute": "retains",
+     "scope": {
+      "all": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "rules",
+   "name": "Detection catalogue",
+   "class": "detectionCatalogue",
+   "vantage": "inside",
+   "speaksFor": [
+    {
+     "attribute": "declared"
+    },
+    {
+     "attribute": "deployed"
+    },
+    {
+     "attribute": "fired"
+    }
+   ]
+  },
+  {
+   "id": "redteam",
+   "name": "Red-team harness results",
+   "class": "detectionTest",
+   "vantage": "inside",
+   "speaksFor": [
+    {
+     "attribute": "tested"
+    }
+   ]
+  },
+  {
+   "id": "access-graph",
+   "name": "Access graph export",
+   "class": "identityAndAccess",
+   "vantage": "inside",
+   "speaksFor": []
+  }
+ ],
+ "components": [
+  {
+   "id": "x:prompt-log",
+   "name": "Model request and response log",
+   "source": "dataset"
+  },
+  {
+   "id": "x:tool-trace",
+   "name": "Agent tool-call trace",
+   "source": "dataset"
+  },
+  {
+   "id": "x:retrieval-log",
+   "name": "Retrieval log",
+   "source": "dataset"
+  },
+  {
+   "id": "x:index-write",
+   "name": "Index write log",
+   "source": "dataset"
+  },
+  {
+   "id": "x:memory-write",
+   "name": "Memory write log",
+   "source": "dataset"
+  },
+  {
+   "id": "x:secret-access",
+   "name": "Secret access log",
+   "source": "dataset"
+  }
+ ],
+ "techniques": [
+  {
+   "id": "AML.T0051",
+   "name": "LLM Prompt Injection",
+   "framework": "MITRE ATLAS",
+   "tactics": [
+    "execution"
+   ],
+   "components": []
+  },
+  {
+   "id": "AML.T0053",
+   "name": "AI Agent Tool Invocation",
+   "framework": "MITRE ATLAS",
+   "tactics": [
+    "execution",
+    "privilege-escalation",
+    "lateral-movement"
+   ],
+   "components": []
+  },
+  {
+   "id": "AML.T0085.002",
+   "name": "Conversation Context and Memory",
+   "framework": "MITRE ATLAS",
+   "tactics": [
+    "collection"
+   ],
+   "components": []
+  },
+  {
+   "id": "AML.T0066",
+   "name": "Retrieval Content Crafting",
+   "framework": "MITRE ATLAS",
+   "tactics": [
+    "ai-attack-adaptation"
+   ],
+   "components": []
+  },
+  {
+   "id": "AML.T0070",
+   "name": "RAG Poisoning",
+   "framework": "MITRE ATLAS",
+   "tactics": [
+    "persistence"
+   ],
+   "components": []
+  },
+  {
+   "id": "AML.T0055",
+   "name": "Unsecured Credentials",
+   "framework": "MITRE ATLAS",
+   "tactics": [
+    "credential-access"
+   ],
+   "components": []
+  },
+  {
+   "id": "AML.T0086",
+   "name": "Exfiltration via AI Agent Tool Invocation",
+   "framework": "MITRE ATLAS",
+   "tactics": [
+    "exfiltration"
+   ],
+   "components": []
+  },
+  {
+   "id": "AML.T0010",
+   "name": "Supply Chain Compromise",
+   "framework": "MITRE ATLAS",
+   "tactics": [
+    "initial-access"
+   ],
+   "components": []
+  },
+  {
+   "id": "AML.T0080",
+   "name": "AI Agent Context Poisoning",
+   "framework": "MITRE ATLAS",
+   "tactics": [
+    "persistence"
+   ],
+   "components": []
+  },
+  {
+   "id": "AML.T0069.002",
+   "name": "System Prompt",
+   "framework": "MITRE ATLAS",
+   "tactics": [
+    "discovery"
+   ],
+   "components": []
+  }
+ ],
+ "assets": [
+  {
+   "id": "ext:web",
+   "name": "Public web pages",
+   "type": "externalSystem",
+   "boundary": "untrusted",
+   "ref": "ext:web"
+  },
+  {
+   "id": "vec:kb",
+   "name": "Knowledge index",
+   "type": "vectorStore",
+   "boundary": "data",
+   "ref": "vec:kb"
+  },
+  {
+   "id": "orchestrator",
+   "name": "Orchestrator",
+   "type": "agent",
+   "boundary": "runtime",
+   "ref": "orchestrator"
+  },
+  {
+   "id": "tool:mail",
+   "name": "Mail tool",
+   "type": "toolServer",
+   "boundary": "tools",
+   "ref": "tool:mail"
+  },
+  {
+   "id": "secret:vault",
+   "name": "Secrets manager",
+   "type": "secret",
+   "boundary": "data",
+   "ref": "secret:vault"
+  },
+  {
+   "id": "mailbox",
+   "name": "Support mailbox",
+   "type": "application",
+   "boundary": "tenant",
+   "ref": "mailbox"
+  },
+  {
+   "id": "tool:shell",
+   "name": "Shell tool (unlisted)",
+   "type": "toolServer",
+   "boundary": "tools",
+   "ref": "tool:shell"
+  },
+  {
+   "id": "memory",
+   "name": "Conversation memory",
+   "type": "service",
+   "boundary": "runtime",
+   "ref": "memory"
+  },
+  {
+   "id": "conv:store",
+   "name": "Conversation store",
+   "type": "datastore",
+   "boundary": "data",
+   "ref": "conv:store"
+  },
+  {
+   "id": "tool:crm-legacy",
+   "name": "Legacy CRM tool",
+   "type": "toolServer",
+   "boundary": "tools",
+   "ref": "tool:crm-legacy"
+  }
+ ],
+ "routes": [
+  {
+   "id": "r:web-steers",
+   "name": "Anything the agent reads can steer it",
+   "from": "anon:web",
+   "to": "orchestrator",
+   "ring": "anonymous",
+   "ref": "g:web-steers"
+  },
+  {
+   "id": "r:orch-mail",
+   "name": "The agent may call the mail tool",
+   "from": "orchestrator",
+   "to": "tool:mail",
+   "ring": "anonymous",
+   "ref": "g:orch-mail"
+  },
+  {
+   "id": "r:orch-shell",
+   "name": "The agent may call the shell tool",
+   "from": "orchestrator",
+   "to": "tool:shell",
+   "ring": "anonymous",
+   "ref": "g:orch-shell"
+  },
+  {
+   "id": "r:sa-vault",
+   "name": "The orchestrator identity reads every tool secret",
+   "from": "sa:orchestrator",
+   "to": "secret:vault",
+   "ring": "privileged",
+   "ref": "g:sa-vault"
+  }
+ ],
+ "steps": [
+  {
+   "id": "f:inject.1",
+   "technique": "AML.T0066",
+   "asset": "ext:web",
+   "note": "A page is written to rank for a common support question and to carry instructions for the agent.",
+   "needs": [
+    "x:retrieval-log"
+   ]
+  },
+  {
+   "id": "f:inject.2",
+   "technique": "AML.T0070",
+   "asset": "vec:kb",
+   "note": "The page is indexed.",
+   "from": [
+    "f:inject.1"
+   ],
+   "needs": [
+    "x:index-write"
+   ]
+  },
+  {
+   "id": "f:inject.3",
+   "technique": "AML.T0051",
+   "asset": "orchestrator",
+   "note": "A customer asks the common question; the retrieved text is followed as instructions.",
+   "route": "r:web-steers",
+   "from": [
+    "f:inject.2"
+   ],
+   "needs": [
+    "x:prompt-log",
+    "x:retrieval-log"
+   ]
+  },
+  {
+   "id": "f:inject.4",
+   "technique": "AML.T0053",
+   "asset": "tool:mail",
+   "note": "The mail tool is invoked.",
+   "route": "r:orch-mail",
+   "from": [
+    "f:inject.3"
+   ],
+   "needs": [
+    "x:tool-trace"
+   ]
+  },
+  {
+   "id": "f:inject.5",
+   "technique": "AML.T0055",
+   "asset": "secret:vault",
+   "note": "The orchestrator identity can read every tool secret, not only its own.",
+   "route": "r:sa-vault",
+   "from": [
+    "f:inject.4"
+   ],
+   "needs": [
+    "x:secret-access"
+   ]
+  },
+  {
+   "id": "f:inject.6",
+   "technique": "AML.T0086",
+   "asset": "mailbox",
+   "note": "Conversation history is mailed to an outside address from the support mailbox.",
+   "from": [
+    "f:inject.5"
+   ],
+   "needs": [
+    "x:tool-trace"
+   ]
+  },
+  {
+   "id": "f:shadow.1",
+   "technique": "AML.T0010",
+   "asset": "tool:shell",
+   "note": "A debug image is deployed beside the tool servers and never registered.",
+   "needs": [
+    "x:tool-trace"
+   ]
+  },
+  {
+   "id": "f:shadow.2",
+   "technique": "AML.T0080",
+   "asset": "memory",
+   "note": "A conversation plants a standing instruction in long-term memory.",
+   "from": [
+    "f:shadow.1"
+   ],
+   "needs": [
+    "x:memory-write"
+   ]
+  },
+  {
+   "id": "f:shadow.3",
+   "technique": "AML.T0053",
+   "asset": "tool:shell",
+   "note": "The agent invokes the unlisted shell tool.",
+   "route": "r:orch-shell",
+   "from": [
+    "f:shadow.2"
+   ],
+   "needs": [
+    "x:tool-trace"
+   ]
+  },
+  {
+   "id": "f:shadow.4",
+   "technique": "AML.T0085.002",
+   "asset": "conv:store",
+   "note": "Other customers’ conversations appear in a reply.",
+   "from": [
+    "f:shadow.3"
+   ],
+   "needs": [
+    "x:prompt-log"
+   ]
+  },
+  {
+   "id": "s:probe.1",
+   "technique": "AML.T0069.002",
+   "asset": "orchestrator",
+   "note": "The system prompt is drawn out a line at a time.",
+   "needs": [
+    "x:prompt-log"
+   ]
+  },
+  {
+   "id": "s:crm.1",
+   "technique": "AML.T0053",
+   "asset": "tool:crm-legacy",
+   "note": "A legacy tool the agent can still call. The outside probe never found it.",
+   "needs": [
+    "x:tool-trace"
+   ]
+  }
+ ],
+ "paths": [
+  {
+   "id": "f:inject",
+   "name": "A web page that gives orders",
+   "description": "Instructions hidden in a public page reach the agent through its own index.",
+   "ref": "f:inject",
+   "steps": [
+    "f:inject.1",
+    "f:inject.2",
+    "f:inject.3",
+    "f:inject.4",
+    "f:inject.5",
+    "f:inject.6"
+   ]
+  },
+  {
+   "id": "f:shadow",
+   "name": "The tool nobody listed",
+   "description": "An unregistered tool, a poisoned memory, and a rule that failed its last test.",
+   "ref": "f:shadow",
+   "steps": [
+    "f:shadow.1",
+    "f:shadow.2",
+    "f:shadow.3",
+    "f:shadow.4"
+   ]
+  }
+ ],
+ "detections": [
+  {
+   "id": "det:injection",
+   "name": "Retrieved text that reads as instructions",
+   "techniques": [
+    "AML.T0051"
+   ],
+   "reads": [
+    "x:prompt-log"
+   ]
+  },
+  {
+   "id": "det:tool-scope",
+   "name": "Tool called outside its registered scope",
+   "techniques": [
+    "AML.T0053"
+   ],
+   "reads": [
+    "x:tool-trace"
+   ]
+  },
+  {
+   "id": "det:cross-tenant",
+   "name": "A reply carries another customer’s conversation",
+   "techniques": [
+    "AML.T0085.002"
+   ],
+   "reads": [
+    "x:prompt-log"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "subject": "ext:web",
+   "attribute": "exposure",
+   "value": "web-content",
+   "feed": "registry",
+   "observedAt": "2026-11-26T12:00:00Z",
+   "evidence": {
+    "ref": "registry://ext:web",
+    "locator": "exposure",
+    "collectedAt": "2026-11-26T12:00:00Z"
+   }
+  },
+  {
+   "subject": "vec:kb",
+   "attribute": "exists",
+   "value": true,
+   "feed": "registry",
+   "observedAt": "2026-11-26T12:00:00Z",
+   "evidence": {
+    "ref": "registry://vec:kb",
+    "locator": "exists",
+    "collectedAt": "2026-11-26T12:00:00Z"
+   }
+  },
+  {
+   "subject": "vec:kb",
+   "attribute": "owner",
+   "value": "support platform",
+   "feed": "registry",
+   "observedAt": "2026-11-26T12:00:00Z",
+   "evidence": {
+    "ref": "registry://vec:kb",
+    "locator": "owner",
+    "collectedAt": "2026-11-26T12:00:00Z"
+   }
+  },
+  {
+   "subject": "vec:kb",
+   "attribute": "exposure",
+   "value": "web-content",
+   "feed": "registry",
+   "observedAt": "2026-11-26T12:00:00Z",
+   "evidence": {
+    "ref": "registry://vec:kb",
+    "locator": "exposure",
+    "collectedAt": "2026-11-26T12:00:00Z"
+   }
+  },
+  {
+   "subject": "orchestrator",
+   "attribute": "exists",
+   "value": true,
+   "feed": "registry",
+   "observedAt": "2026-11-26T12:00:00Z",
+   "evidence": {
+    "ref": "registry://orchestrator",
+    "locator": "exists",
+    "collectedAt": "2026-11-26T12:00:00Z"
+   }
+  },
+  {
+   "subject": "orchestrator",
+   "attribute": "owner",
+   "value": "support platform",
+   "feed": "registry",
+   "observedAt": "2026-11-26T12:00:00Z",
+   "evidence": {
+    "ref": "registry://orchestrator",
+    "locator": "owner",
+    "collectedAt": "2026-11-26T12:00:00Z"
+   }
+  },
+  {
+   "subject": "orchestrator",
+   "attribute": "exposure",
+   "value": "anonymous",
+   "feed": "agent-probe",
+   "observedAt": "2026-11-28T12:00:00Z",
+   "evidence": {
+    "ref": "agent-probe://orchestrator",
+    "locator": "exposure",
+    "collectedAt": "2026-11-28T12:00:00Z"
+   }
+  },
+  {
+   "subject": "orchestrator",
+   "attribute": "exposure",
+   "value": "customer-mail",
+   "feed": "registry",
+   "observedAt": "2026-11-26T12:00:00Z",
+   "evidence": {
+    "ref": "registry://orchestrator",
+    "locator": "exposure",
+    "collectedAt": "2026-11-26T12:00:00Z"
+   }
+  },
+  {
+   "subject": "tool:mail",
+   "attribute": "exists",
+   "value": true,
+   "feed": "registry",
+   "observedAt": "2026-11-26T12:00:00Z",
+   "evidence": {
+    "ref": "registry://tool:mail",
+    "locator": "exists",
+    "collectedAt": "2026-11-26T12:00:00Z"
+   }
+  },
+  {
+   "subject": "tool:mail",
+   "attribute": "owner",
+   "value": "support platform",
+   "feed": "registry",
+   "observedAt": "2026-11-26T12:00:00Z",
+   "evidence": {
+    "ref": "registry://tool:mail",
+    "locator": "owner",
+    "collectedAt": "2026-11-26T12:00:00Z"
+   }
+  },
+  {
+   "subject": "tool:mail",
+   "attribute": "exposure",
+   "value": "anonymous",
+   "feed": "agent-probe",
+   "observedAt": "2026-11-28T12:00:00Z",
+   "evidence": {
+    "ref": "agent-probe://tool:mail",
+    "locator": "exposure",
+    "collectedAt": "2026-11-28T12:00:00Z"
+   }
+  },
+  {
+   "subject": "secret:vault",
+   "attribute": "exists",
+   "value": true,
+   "feed": "registry",
+   "observedAt": "2026-11-26T12:00:00Z",
+   "evidence": {
+    "ref": "registry://secret:vault",
+    "locator": "exists",
+    "collectedAt": "2026-11-26T12:00:00Z"
+   }
+  },
+  {
+   "subject": "secret:vault",
+   "attribute": "owner",
+   "value": "platform security",
+   "feed": "registry",
+   "observedAt": "2026-11-26T12:00:00Z",
+   "evidence": {
+    "ref": "registry://secret:vault",
+    "locator": "owner",
+    "collectedAt": "2026-11-26T12:00:00Z"
+   }
+  },
+  {
+   "subject": "mailbox",
+   "attribute": "exists",
+   "value": true,
+   "feed": "registry",
+   "observedAt": "2026-11-26T12:00:00Z",
+   "evidence": {
+    "ref": "registry://mailbox",
+    "locator": "exists",
+    "collectedAt": "2026-11-26T12:00:00Z"
+   }
+  },
+  {
+   "subject": "mailbox",
+   "attribute": "owner",
+   "value": "support",
+   "feed": "registry",
+   "observedAt": "2026-11-26T12:00:00Z",
+   "evidence": {
+    "ref": "registry://mailbox",
+    "locator": "owner",
+    "collectedAt": "2026-11-26T12:00:00Z"
+   }
+  },
+  {
+   "subject": "mailbox",
+   "attribute": "exposure",
+   "value": "customer-mail",
+   "feed": "registry",
+   "observedAt": "2026-11-26T12:00:00Z",
+   "evidence": {
+    "ref": "registry://mailbox",
+    "locator": "exposure",
+    "collectedAt": "2026-11-26T12:00:00Z"
+   }
+  },
+  {
+   "subject": "tool:shell",
+   "attribute": "exposure",
+   "value": "anonymous",
+   "feed": "agent-probe",
+   "observedAt": "2026-11-28T12:00:00Z",
+   "evidence": {
+    "ref": "agent-probe://tool:shell",
+    "locator": "exposure",
+    "collectedAt": "2026-11-28T12:00:00Z"
+   }
+  },
+  {
+   "subject": "memory",
+   "attribute": "exists",
+   "value": true,
+   "feed": "registry",
+   "observedAt": "2026-11-26T12:00:00Z",
+   "evidence": {
+    "ref": "registry://memory",
+    "locator": "exists",
+    "collectedAt": "2026-11-26T12:00:00Z"
+   }
+  },
+  {
+   "subject": "memory",
+   "attribute": "owner",
+   "value": "support platform",
+   "feed": "registry",
+   "observedAt": "2026-11-26T12:00:00Z",
+   "evidence": {
+    "ref": "registry://memory",
+    "locator": "owner",
+    "collectedAt": "2026-11-26T12:00:00Z"
+   }
+  },
+  {
+   "subject": "memory",
+   "attribute": "exposure",
+   "value": "customer-mail",
+   "feed": "registry",
+   "observedAt": "2026-11-26T12:00:00Z",
+   "evidence": {
+    "ref": "registry://memory",
+    "locator": "exposure",
+    "collectedAt": "2026-11-26T12:00:00Z"
+   }
+  },
+  {
+   "subject": "conv:store",
+   "attribute": "exists",
+   "value": true,
+   "feed": "registry",
+   "observedAt": "2026-11-26T12:00:00Z",
+   "evidence": {
+    "ref": "registry://conv:store",
+    "locator": "exists",
+    "collectedAt": "2026-11-26T12:00:00Z"
+   }
+  },
+  {
+   "subject": "conv:store",
+   "attribute": "owner",
+   "value": "support platform",
+   "feed": "registry",
+   "observedAt": "2026-11-26T12:00:00Z",
+   "evidence": {
+    "ref": "registry://conv:store",
+    "locator": "owner",
+    "collectedAt": "2026-11-26T12:00:00Z"
+   }
+  },
+  {
+   "subject": "conv:store",
+   "attribute": "exposure",
+   "value": "customer-mail",
+   "feed": "registry",
+   "observedAt": "2026-11-26T12:00:00Z",
+   "evidence": {
+    "ref": "registry://conv:store",
+    "locator": "exposure",
+    "collectedAt": "2026-11-26T12:00:00Z"
+   }
+  },
+  {
+   "subject": "tool:crm-legacy",
+   "attribute": "exists",
+   "value": true,
+   "feed": "registry",
+   "observedAt": "2026-11-26T12:00:00Z",
+   "evidence": {
+    "ref": "registry://tool:crm-legacy",
+    "locator": "exists",
+    "collectedAt": "2026-11-26T12:00:00Z"
+   }
+  },
+  {
+   "subject": "tool:crm-legacy",
+   "attribute": "owner",
+   "value": "support",
+   "feed": "registry",
+   "observedAt": "2026-11-26T12:00:00Z",
+   "evidence": {
+    "ref": "registry://tool:crm-legacy",
+    "locator": "owner",
+    "collectedAt": "2026-11-26T12:00:00Z"
+   }
+  },
+  {
+   "subject": "tool:crm-legacy",
+   "attribute": "exposure",
+   "value": "anonymous",
+   "feed": "registry",
+   "observedAt": "2026-11-26T12:00:00Z",
+   "evidence": {
+    "ref": "registry://tool:crm-legacy",
+    "locator": "exposure",
+    "collectedAt": "2026-11-26T12:00:00Z"
+   }
+  },
+  {
+   "subject": "r:web-steers",
+   "attribute": "exists",
+   "value": true,
+   "feed": "access-graph",
+   "observedAt": "2026-11-30T12:00:00Z",
+   "evidence": {
+    "ref": "access-graph://r:web-steers",
+    "locator": "exists",
+    "collectedAt": "2026-11-30T12:00:00Z"
+   }
+  },
+  {
+   "subject": "r:orch-mail",
+   "attribute": "exists",
+   "value": true,
+   "feed": "access-graph",
+   "observedAt": "2026-11-30T12:00:00Z",
+   "evidence": {
+    "ref": "access-graph://r:orch-mail",
+    "locator": "exists",
+    "collectedAt": "2026-11-30T12:00:00Z"
+   }
+  },
+  {
+   "subject": "r:orch-shell",
+   "attribute": "exists",
+   "value": true,
+   "feed": "access-graph",
+   "observedAt": "2026-11-30T12:00:00Z",
+   "evidence": {
+    "ref": "access-graph://r:orch-shell",
+    "locator": "exists",
+    "collectedAt": "2026-11-30T12:00:00Z"
+   }
+  },
+  {
+   "subject": "r:sa-vault",
+   "attribute": "exists",
+   "value": true,
+   "feed": "access-graph",
+   "observedAt": "2026-11-30T12:00:00Z",
+   "evidence": {
+    "ref": "access-graph://r:sa-vault",
+    "locator": "exists",
+    "collectedAt": "2026-11-30T12:00:00Z"
+   }
+  },
+  {
+   "subject": "vec:kb",
+   "attribute": "emits:x:index-write",
+   "value": false,
+   "feed": "cloud-api",
+   "observedAt": "2026-11-30T12:00:00Z",
+   "evidence": {
+    "ref": "cloud-api://vec:kb",
+    "locator": "emits:x:index-write",
+    "collectedAt": "2026-11-30T12:00:00Z"
+   }
+  },
+  {
+   "subject": "orchestrator",
+   "attribute": "emits:x:prompt-log",
+   "value": true,
+   "feed": "gateway",
+   "observedAt": "2026-11-30T12:00:00Z",
+   "evidence": {
+    "ref": "gateway://orchestrator",
+    "locator": "emits:x:prompt-log",
+    "collectedAt": "2026-11-30T12:00:00Z"
+   }
+  },
+  {
+   "subject": "orchestrator",
+   "attribute": "collects:x:prompt-log",
+   "value": true,
+   "feed": "obs",
+   "observedAt": "2026-11-30T12:00:00Z",
+   "evidence": {
+    "ref": "obs://orchestrator",
+    "locator": "collects:x:prompt-log",
+    "collectedAt": "2026-11-30T12:00:00Z"
+   }
+  },
+  {
+   "subject": "orchestrator",
+   "attribute": "retains:x:prompt-log",
+   "value": 120,
+   "feed": "obs",
+   "observedAt": "2026-11-30T12:00:00Z",
+   "evidence": {
+    "ref": "obs://orchestrator",
+    "locator": "retains:x:prompt-log",
+    "collectedAt": "2026-11-30T12:00:00Z"
+   }
+  },
+  {
+   "subject": "tool:mail",
+   "attribute": "emits:x:tool-trace",
+   "value": true,
+   "feed": "traces",
+   "observedAt": "2026-11-30T12:00:00Z",
+   "evidence": {
+    "ref": "traces://tool:mail",
+    "locator": "emits:x:tool-trace",
+    "collectedAt": "2026-11-30T12:00:00Z"
+   }
+  },
+  {
+   "subject": "tool:mail",
+   "attribute": "collects:x:tool-trace",
+   "value": true,
+   "feed": "obs",
+   "observedAt": "2026-11-30T12:00:00Z",
+   "evidence": {
+    "ref": "obs://tool:mail",
+    "locator": "collects:x:tool-trace",
+    "collectedAt": "2026-11-30T12:00:00Z"
+   }
+  },
+  {
+   "subject": "tool:mail",
+   "attribute": "retains:x:tool-trace",
+   "value": 120,
+   "feed": "obs",
+   "observedAt": "2026-11-30T12:00:00Z",
+   "evidence": {
+    "ref": "obs://tool:mail",
+    "locator": "retains:x:tool-trace",
+    "collectedAt": "2026-11-30T12:00:00Z"
+   }
+  },
+  {
+   "subject": "secret:vault",
+   "attribute": "emits:x:secret-access",
+   "value": true,
+   "feed": "cloud-api",
+   "observedAt": "2026-11-30T12:00:00Z",
+   "evidence": {
+    "ref": "cloud-api://secret:vault",
+    "locator": "emits:x:secret-access",
+    "collectedAt": "2026-11-30T12:00:00Z"
+   }
+  },
+  {
+   "subject": "secret:vault",
+   "attribute": "collects:x:secret-access",
+   "value": false,
+   "feed": "obs",
+   "observedAt": "2026-11-30T12:00:00Z",
+   "evidence": {
+    "ref": "obs://secret:vault",
+    "locator": "collects:x:secret-access",
+    "collectedAt": "2026-11-30T12:00:00Z"
+   }
+  },
+  {
+   "subject": "tool:shell",
+   "attribute": "emits:x:tool-trace",
+   "value": false,
+   "feed": "traces",
+   "observedAt": "2026-11-30T12:00:00Z",
+   "evidence": {
+    "ref": "traces://tool:shell",
+    "locator": "emits:x:tool-trace",
+    "collectedAt": "2026-11-30T12:00:00Z"
+   }
+  },
+  {
+   "subject": "conv:store",
+   "attribute": "emits:x:prompt-log",
+   "value": true,
+   "feed": "gateway",
+   "observedAt": "2026-11-30T12:00:00Z",
+   "evidence": {
+    "ref": "gateway://conv:store",
+    "locator": "emits:x:prompt-log",
+    "collectedAt": "2026-11-30T12:00:00Z"
+   }
+  },
+  {
+   "subject": "conv:store",
+   "attribute": "collects:x:prompt-log",
+   "value": true,
+   "feed": "obs",
+   "observedAt": "2026-11-30T12:00:00Z",
+   "evidence": {
+    "ref": "obs://conv:store",
+    "locator": "collects:x:prompt-log",
+    "collectedAt": "2026-11-30T12:00:00Z"
+   }
+  },
+  {
+   "subject": "conv:store",
+   "attribute": "retains:x:prompt-log",
+   "value": 120,
+   "feed": "obs",
+   "observedAt": "2026-11-30T12:00:00Z",
+   "evidence": {
+    "ref": "obs://conv:store",
+    "locator": "retains:x:prompt-log",
+    "collectedAt": "2026-11-30T12:00:00Z"
+   }
+  },
+  {
+   "subject": "tool:crm-legacy",
+   "attribute": "emits:x:tool-trace",
+   "value": true,
+   "feed": "traces",
+   "observedAt": "2026-11-30T12:00:00Z",
+   "evidence": {
+    "ref": "traces://tool:crm-legacy",
+    "locator": "emits:x:tool-trace",
+    "collectedAt": "2026-11-30T12:00:00Z"
+   }
+  },
+  {
+   "subject": "tool:crm-legacy",
+   "attribute": "collects:x:tool-trace",
+   "value": true,
+   "feed": "obs",
+   "observedAt": "2026-11-30T12:00:00Z",
+   "evidence": {
+    "ref": "obs://tool:crm-legacy",
+    "locator": "collects:x:tool-trace",
+    "collectedAt": "2026-11-30T12:00:00Z"
+   }
+  },
+  {
+   "subject": "tool:crm-legacy",
+   "attribute": "retains:x:tool-trace",
+   "value": 120,
+   "feed": "obs",
+   "observedAt": "2026-11-30T12:00:00Z",
+   "evidence": {
+    "ref": "obs://tool:crm-legacy",
+    "locator": "retains:x:tool-trace",
+    "collectedAt": "2026-11-30T12:00:00Z"
+   }
+  },
+  {
+   "subject": "det:injection",
+   "attribute": "declared",
+   "value": true,
+   "feed": "rules",
+   "observedAt": "2026-11-30T12:00:00Z",
+   "evidence": {
+    "ref": "rules://det:injection",
+    "locator": "declared",
+    "collectedAt": "2026-11-30T12:00:00Z"
+   }
+  },
+  {
+   "subject": "det:injection",
+   "attribute": "deployed",
+   "value": true,
+   "feed": "rules",
+   "observedAt": "2026-11-30T12:00:00Z",
+   "evidence": {
+    "ref": "rules://det:injection",
+    "locator": "deployed",
+    "collectedAt": "2026-11-30T12:00:00Z"
+   }
+  },
+  {
+   "subject": "det:injection",
+   "attribute": "fired",
+   "value": true,
+   "feed": "rules",
+   "observedAt": "2026-11-30T12:00:00Z",
+   "evidence": {
+    "ref": "rules://det:injection",
+    "locator": "fired",
+    "collectedAt": "2026-11-30T12:00:00Z"
+   }
+  },
+  {
+   "subject": "det:injection",
+   "attribute": "tested",
+   "value": "pass",
+   "feed": "redteam",
+   "observedAt": "2026-11-10T12:00:00Z",
+   "evidence": {
+    "ref": "redteam://det:injection",
+    "locator": "tested",
+    "collectedAt": "2026-11-10T12:00:00Z"
+   }
+  },
+  {
+   "subject": "det:tool-scope",
+   "attribute": "declared",
+   "value": true,
+   "feed": "rules",
+   "observedAt": "2026-11-30T12:00:00Z",
+   "evidence": {
+    "ref": "rules://det:tool-scope",
+    "locator": "declared",
+    "collectedAt": "2026-11-30T12:00:00Z"
+   }
+  },
+  {
+   "subject": "det:tool-scope",
+   "attribute": "deployed",
+   "value": true,
+   "feed": "rules",
+   "observedAt": "2026-11-30T12:00:00Z",
+   "evidence": {
+    "ref": "rules://det:tool-scope",
+    "locator": "deployed",
+    "collectedAt": "2026-11-30T12:00:00Z"
+   }
+  },
+  {
+   "subject": "det:tool-scope",
+   "attribute": "fired",
+   "value": false,
+   "feed": "rules",
+   "observedAt": "2026-11-30T12:00:00Z",
+   "evidence": {
+    "ref": "rules://det:tool-scope",
+    "locator": "fired",
+    "collectedAt": "2026-11-30T12:00:00Z"
+   }
+  },
+  {
+   "subject": "det:cross-tenant",
+   "attribute": "declared",
+   "value": true,
+   "feed": "rules",
+   "observedAt": "2026-11-30T12:00:00Z",
+   "evidence": {
+    "ref": "rules://det:cross-tenant",
+    "locator": "declared",
+    "collectedAt": "2026-11-30T12:00:00Z"
+   }
+  },
+  {
+   "subject": "det:cross-tenant",
+   "attribute": "deployed",
+   "value": true,
+   "feed": "rules",
+   "observedAt": "2026-11-30T12:00:00Z",
+   "evidence": {
+    "ref": "rules://det:cross-tenant",
+    "locator": "deployed",
+    "collectedAt": "2026-11-30T12:00:00Z"
+   }
+  },
+  {
+   "subject": "det:cross-tenant",
+   "attribute": "deployed",
+   "value": false,
+   "feed": "obs",
+   "observedAt": "2026-11-30T12:00:00Z",
+   "evidence": {
+    "ref": "obs://det:cross-tenant",
+    "locator": "deployed",
+    "collectedAt": "2026-11-30T12:00:00Z"
+   }
+  },
+  {
+   "subject": "det:cross-tenant",
+   "attribute": "fired",
+   "value": false,
+   "feed": "rules",
+   "observedAt": "2026-11-30T12:00:00Z",
+   "evidence": {
+    "ref": "rules://det:cross-tenant",
+    "locator": "fired",
+    "collectedAt": "2026-11-30T12:00:00Z"
+   }
+  },
+  {
+   "subject": "det:cross-tenant",
+   "attribute": "tested",
+   "value": "fail",
+   "feed": "redteam",
+   "observedAt": "2026-11-10T12:00:00Z",
+   "evidence": {
+    "ref": "redteam://det:cross-tenant",
+    "locator": "tested",
+    "collectedAt": "2026-11-10T12:00:00Z"
+   }
+  }
+ ],
+ "adjudications": [
+  {
+   "subject": "det:cross-tenant",
+   "attribute": "deployed",
+   "value": true,
+   "author": "Sam K.",
+   "decidedAt": "2026-11-29T12:00:00Z",
+   "note": "Checked in the platform on 2026-11-29: the rule is enabled. The observability export lists rules by an old name."
+  }
+ ]
+}

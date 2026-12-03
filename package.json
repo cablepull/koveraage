@@ -1,0 +1,18 @@
+{
+  "name": "koveraage",
+  "version": "0.1.0",
+  "description": "Would we see it? Exposure reconciled with telemetry and detection, per asset and per route.",
+  "private": true,
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "Mehmet Yilmaz",
+  "homepage": "https://cablepull.github.io/koveraage/",
+  "repository": "github:cablepull/koveraage",
+  "scripts": {
+    "examples": "node examples/generate.mjs",
+    "schema": "node tools/schema.mjs",
+    "wasm": "cd wasm && cargo build --release --target wasm32-unknown-unknown",
+    "build": "node build.mjs",
+    "test": "node test/conformance.mjs",
+    "test:update": "node test/conformance.mjs --update"
+  }
+}

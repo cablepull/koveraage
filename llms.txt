@@ -1,0 +1,54 @@
+# Koveraage
+
+> Would we see it? A front end that reconciles what an attacker can reach (seen from outside in)
+> with what the defender can observe (seen from inside out), per asset and per route, and draws
+> where the two disagree. It collects, stores and queries nothing: it reads one JSON dataset.
+> Copyright (c) 2026 Mehmet Yilmaz. PolyForm Noncommercial License 1.0.0.
+
+The unit is a **step**: one technique against one asset, or one edge of a route. Each step has a
+chain of six links: exposed, emitted, collected, retained, detected, validated. The first link that
+does not hold is the gap. Every link has one of five states: `yes`, `no` (a source shows the
+absence), `unknown` (no feed could tell us), `disputed` (feeds disagree), `blocked` (an earlier
+link broke). `no` is a finding. `unknown` is a gap in the dataset. Never report one as the other.
+
+## Start here
+
+- [LLM guide](https://cablepull.github.io/koveraage/LLM-GUIDE.md): the shortest path to a correct dataset and a correct reading of the result
+- [Input contract](https://cablepull.github.io/koveraage/INPUT-CONTRACT.md): every field of the dataset
+- [JSON schema](https://cablepull.github.io/koveraage/dataset.schema.json)
+- [Ontology](https://cablepull.github.io/koveraage/ONTOLOGY.md) and its machine-readable copy [ontology.json](https://cablepull.github.io/koveraage/ontology.json), generated from the code
+- [Releases](https://cablepull.github.io/koveraage/releases.json): each version with the full commit hash to pin
+
+## Use it
+
+There is no npm package. Load the library from jsDelivr pinned to a release commit, taken from
+`releases.json` (never a branch):
+
+```html
+<div id="app" style="height:100vh"></div>
+<script src="https://cdn.jsdelivr.net/gh/cablepull/koveraage@<full-commit-hash>/dist/koveraage.js"></script>
+<script>
+  Koveraage.start(document.getElementById('app'), { datasets: [{ title: 'Mine', data: dataset }] })
+    .then(function (app) { console.log(app.analysis().gaps); });
+</script>
+```
+
+Without a page: `Koveraage.engineJS.analyze(dataset)` returns the same analysis object, and
+`Koveraage.engineJS.validate(dataset)` returns every problem with a path. In Node,
+`require('./src/engine.js')` gives the same engine.
+
+## Rules that are easy to get wrong
+
+- A feed's silence proves absence only for what the feed declares in `speaksFor`. Leave `speaksFor` out and silence means nothing.
+- `emits`, `collects` and `retains` are per asset and per data component: `emits:DC0032`. A rule existing somewhere does not mean this asset sends the log that rule reads.
+- A detection has four separate facts, each its own claim: `declared`, `deployed`, `fired`, `tested`. Only a passing `tested` inside `meta.validationDays` makes the last link hold.
+- Technique and data component names come from their published references. Copy them; do not write them from memory. ATT&CK 20.1 has no live data sources: use data components (`DC` ids).
+- Timestamps are exactly `YYYY-MM-DDTHH:MM:SSZ`.
+- Ids shared with Topoyaki (assets, boundaries, paths) and Whoamami (route `ref`) are what link the tools. No code is shared.
+
+## Optional
+
+- [Architecture decisions](https://github.com/cablepull/koveraage/tree/main/docs/adr)
+- [Interactions, as UML](https://cablepull.github.io/koveraage/INTERACTIONS.md)
+- [What was verified, and against what](https://cablepull.github.io/koveraage/VERIFICATION.md)
+- [Skills for language models](https://github.com/cablepull/koveraage/tree/main/skills)
